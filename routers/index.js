@@ -1,1 +1,1 @@
-export * from './mainRouter'
+export * from './mainRouter';

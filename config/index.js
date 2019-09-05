@@ -7,6 +7,4 @@ const config = {
 
 module.exports = { config }*/
 
-export { default as PNSConfig } from './PNSConfig'
-
-
+export { default as PNSConfig } from './PNSConfig';
