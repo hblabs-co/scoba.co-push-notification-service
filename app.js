@@ -1,0 +1,44 @@
+/*const os = require('os')
+console.log(os.networkInterfaces().en0[0].address) 
+console.log(process.pid)*/
+
+import {
+    PNSConfig
+} from './config'
+
+import * as Middlewares from './utils'
+
+import {
+    PNSMainAPI        
+} from './routers'
+
+const express = require('express') 
+
+// PushNotificationsServiceMainServer
+class PNSMainServer {
+    constructor(){
+        this.app = express();
+        this.mainAPIRouter = new PNSMainAPI(this.app)
+        this.start()
+    }
+
+    start = () => {
+
+        // middleware to log error 
+        this.app.use(Middlewares.wrapErrors)
+        this.app.use(Middlewares.errorHandler)
+        this.app.use(express.json())
+        this.app.use(Middlewares.notFoundHandler)
+
+
+        this.app.get('/', (req, res) => {
+            res.send('Hello World')
+        })
+
+        this.app.listen(PNSConfig.getAppPort(), () => {
+            console.log(`Listenning on Locallhost ${PNSConfig.getAppPort()}`)
+        })
+    }
+}
+
+export default new PNSMainServer()
