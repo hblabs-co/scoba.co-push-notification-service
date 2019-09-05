@@ -1,5 +1,8 @@
 {
+    "defaultFormatter": "esbenp.prettier-vscode",
     "tabWidth": 2,
     "semi": true,
-    "singleQuote": true
+    "singleQuote": true,
+    "editor.autoIndent": true,
+    "editor.formatOnSave": true
 }
