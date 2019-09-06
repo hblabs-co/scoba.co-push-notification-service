@@ -1,1 +1,2 @@
-export * from './middlewares/index';
+export * from './middlewares';
+export * from './validationSchemas';

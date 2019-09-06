@@ -1,6 +1,8 @@
 /*const os = require('os')
 console.log(os.networkInterfaces().en0[0].address) 
 console.log(process.pid)*/
+//const io = require('socket.io')
+//const http = require('http')
 
 import { PNSConfig } from './config';
 
@@ -16,10 +18,13 @@ class PNSMainServer {
     this.app = express();
     this.mainAPIRouter = new PNSMainAPI(this.app);
     this.start();
+    //this.mainServer = http.createServer(this.app)
+    //this.socketIO = io(this.mainServer);
+    //this.app.set('socketio', this.socketIO);
   }
 
   start = () => {
-    // middleware to log error
+    // middleware to log error still missing
     this.app.use(Middlewares.wrapErrors);
     this.app.use(Middlewares.errorHandler);
     this.app.use(express.json());
