@@ -1,5 +1,5 @@
 export const Hola = () => {
-  console.log('hola');
+  console.log('hola desde');
 };
 
 export const Hola2 = () => {
