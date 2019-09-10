@@ -1,13 +1,17 @@
-import React from 'react';
-import { Provider } from 'react-redux';
-import { ReduxStore } from '../actions';
+import React from 'react'
+import { Provider } from 'react-redux'
+import { ReduxStore } from '../actions'
 
 export default class MainApp extends React.Component {
+  hola = () => {
+    console.log('hola')
+  }
+
   render() {
     return (
       <Provider store={ReduxStore.getStore()}>
-        <div>Hola Mundo desde React Component</div>
+        <div className="hola">Hola Mundo desde React Components</div>
       </Provider>
-    );
+    )
   }
 }

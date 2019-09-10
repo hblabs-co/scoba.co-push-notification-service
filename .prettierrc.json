@@ -1,16 +1,13 @@
 {
-    "defaultFormatter": "esbenp.prettier-vscode",
     "editor.autoIndent": true,
     "tabWidth": 2,
-    "semi": true,
-    "singleQuote": true,
-    "eslint.enable": true,
+    "semi": false,
     "files.exclude": {
         "node_modules": true,
         ".npm-offline-cache": true
     },
-    "editor.formatOnSave": true,
-    "[javascript]": {
-        "editor.formatOnSave": true
-    }
+    "singleQuote": true,
+    "jsx-single-quote": true,
+    "bracketSpacing": true,
+    "printWidth": 120
 }
