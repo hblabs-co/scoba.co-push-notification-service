@@ -5,6 +5,7 @@ class PNSConfig {
   }
 
   getAppPort = () => this.appPort;
+
   isProductionMode = () => this.dev;
 }
 

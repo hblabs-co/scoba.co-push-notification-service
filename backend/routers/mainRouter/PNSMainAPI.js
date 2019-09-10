@@ -1,6 +1,6 @@
-const express = require('express');
-
 import { validationHandler, testEndpointSchema } from '../../utils';
+
+const express = require('express');
 
 export default class PNSMainAPI {
   constructor(expressApp) {
