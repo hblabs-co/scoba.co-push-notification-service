@@ -1,6 +1,8 @@
 import React from 'react'
 import '../assets/styles/LeftSideMenu.scss'
 //import { DpSearchField } from './index'
+import { ScreenDimensionMonitor } from '../helpers'
+
 
 export default class LeftSideMenu extends React.Component {
   constructor(props) {

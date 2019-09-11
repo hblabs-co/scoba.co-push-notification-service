@@ -5,11 +5,9 @@ console.log(process.pid)*/
 //const http = require('http')
 
 import { PNSConfig } from './config';
-
 import * as Middlewares from './utils';
-
 import { PNSMainAPI } from './routers';
-
+import webpack from 'webpack'
 const express = require('express');
 const cors = require('cors');
 
@@ -20,7 +18,28 @@ class PNSMainServer {
     this.corsOptions = { origin: 'http://example.com' }; // change on production
     this.app.use(this.getCors());
     this.mainAPIRouter = new PNSMainAPI(this.app);
+
+    if (!PNSConfig.isProductionMode()){
+      console.log('Development mode init')
+      const webpackConfig = require('../webpack.config')
+      const webpackDevMiddleware = require('webpack-dev-middleware');
+      const webpackHotMiddleware = require('webpack-hot-middleware');
+      const compiler = webpack(webpackConfig);
+      const serverConfig = {
+        contentBase: `http://localhost${PNSConfig.getAppPort()}`,
+        port: PNSConfig.getAppPort(),
+        publicPath: webpackConfig.output.publicPath,
+        hot: true,
+        historyApiFallback: true,
+        stats: { colors: true },
+      }
+
+      this.app.use(webpackDevMiddleware(compiler, serverConfig))
+      this.app.use(webpackHotMiddleware(compiler))
+    }
+
     this.start();
+
     //this.mainServer = http.createServer(this.app)
     //this.socketIO = io(this.mainServer);
     //this.app.set('socketio', this.socketIO);
@@ -40,7 +59,21 @@ class PNSMainServer {
     this.app.use(express.json());
 
     this.app.get('/', (req, res) => {
-      res.send('Hello World');
+      res.send(`<!DOCTYPE html>
+      <html>
+      
+      <head>
+          <title>Frontend App</title>
+          <meta name="viewport" content="initial-scale = 1.0,maximum-scale = 1.0" />
+          <link rel='stylesheet' href='assets/app.css' type='text/css'></link>
+      </head>
+      
+      <body>
+          <div class='root' id='root'></div>
+          <script src='assets/app.js' type='text/javascript'></script>
+      </body>
+      
+      </html>`);
     });
 
     this.app.use(Middlewares.notFoundHandler);

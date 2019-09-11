@@ -3,3 +3,10 @@
 1. change nodemon on production script. Build project and add script to build it. 
 https://medium.com/@Cuadraman/how-to-use-babel-for-production-5b95e7323c2f  
 nodemon is not for production and babel tampoco.
+
+2. integrar vendor https://platzi.com/clases/1643-ssr/22086-preparacion-de-webpack-babel-postcss-y-assets/
+https://platzi.com/clases/1643-ssr/22087-usando-plugins-y-vendor-file-en-webpack/
+
+3. agregar variables de SAAS a webpack https://platzi.com/clases/1643-ssr/22090-agregando-variables-de-sass-desde-webpack/
+
+4. otros del curso de Server Side Render con express de platzi

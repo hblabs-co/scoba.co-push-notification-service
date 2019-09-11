@@ -3,7 +3,7 @@ import { PNSConfig } from '../../config/index';
 const boom = require('@hapi/boom');
 
 const withErrorStack = (error, stack) => {
-  if (PNSConfig.isProductionMode()) {
+  if (!PNSConfig.isProductionMode()) {
     // spread operatiopn pues el error traeria oros campos desde boom
     return { ...error, stack };
   }

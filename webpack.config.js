@@ -4,9 +4,11 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
 module.exports = {
   entry: './frontend/src/index.js',
+  mode: process.env.NODE_ENV,
   output: {
-    path: path.resolve(__dirname, 'frontend/dist'),
-    filename: 'bundle.js'
+    path: '/',
+    filename: 'assets/app.js',
+    publicPath: '/'
   },
   resolve: {
     extensions: ['.js', '.jsx']

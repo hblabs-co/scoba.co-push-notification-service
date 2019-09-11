@@ -3,6 +3,7 @@ import { Provider } from 'react-redux'
 import { ReduxStore } from '../actions'
 import '../assets/styles/MainApp.scss'
 import { MainHeader, LeftSideMenu, Dashboard, Statistics, Settings } from '.'
+import { ScreenDimensionMonitor } from '../helpers'
 
 export default class MainApp extends React.Component {
   constructor(props) {
@@ -15,15 +16,19 @@ export default class MainApp extends React.Component {
     }
   }
 
-  getMainAppWidth = () => {
-    const { _menuVisible } = this.state
-    return _menuVisible ? this._maxMenuWidth : this._minMenuWidth
+  componentDidMount() {
+    // trigger Function on Resize for app 
+    ScreenDimensionMonitor.rerenderOnResize(this)
   }
 
   handleOpenOrClose = (event) => {
-    this.setState((prevState, props) => ({
-      _menuVisible: !prevState._menuVisible
-    }));
+    if (ScreenDimensionMonitor.isSmallScreen()) {
+
+    } else {
+      this.setState((prevState, props) => ({
+        _menuVisible: !prevState._menuVisible
+      }));
+    }
   }
 
   handleMenuSelection = (event, menu) => {
@@ -50,11 +55,13 @@ export default class MainApp extends React.Component {
       <Provider store={ReduxStore.getStore()}>
 
         <div className="App">
-          <LeftSideMenu
-            openOrClose={this.handleOpenOrClose}
-            menuVisible={_menuVisible}
-            onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
-          />
+          {
+            !ScreenDimensionMonitor.isSmallScreen() && <LeftSideMenu
+              openOrClose={this.handleOpenOrClose}
+              menuVisible={_menuVisible}
+              onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
+            />
+          }
 
           <div className='mainAppContainer'>
             <MainHeader title={headerTitle} />
