@@ -1,0 +1,128 @@
+.mainContainerLeftSide {
+    -webkit-transition: width 0.5s;
+    transition:  width 0.5s;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    -webkit-box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.295);
+    -moz-box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.295);
+    box-shadow: 0 0 30px 0 rgba(0, 0, 0, 0.295);
+    z-index: 999999999;
+}
+
+.ls-up-container {
+    height: 90%;
+    width: inherit;
+}
+
+.ls-down-container {
+    height: 10%;
+    width: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+/* LOGO Container */
+.ls-logo-container {
+    width: calc(inherit - 20px);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    flex-wrap: nowrap;
+}
+
+.logo {
+    height: 80px;
+    width: 80px;
+    -webkit-transition: width 0.5s, height 0.5s; /* Safari prior 6.1 */
+    transition: width 0.5s, height 0.5s; 
+
+}
+
+.logo-label {
+    font-weight: 700;
+    font-size: 20px;
+    -webkit-animation-name: titleOpacity; /* Safari 4.0 - 8.0 */
+    -webkit-animation-duration: 2s; /* Safari 4.0 - 8.0 */
+    animation-name: titleOpacity;
+    animation-duration: 2ss;
+}
+
+/* Menus Container */
+.ls-menus-container {
+    margin-top: 5px;
+    width: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.ls-menu-container {
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+    width: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    height: 45px;
+    opacity: 0.6;
+    transition: 0.5s;
+}
+
+.ls-menu-title {
+    -webkit-animation-name: titleOpacity; /* Safari 4.0 - 8.0 */
+    -webkit-animation-duration: 2s; /* Safari 4.0 - 8.0 */
+    animation-name: titleOpacity;
+    animation-duration: 2s;
+}
+
+/* Safari 4.0 - 8.0 */
+@-webkit-keyframes titleOpacity {
+    from {opacity: 0}
+    to {opacity: 1}
+}
+  
+/* Standard syntax */
+@keyframes titleOpacity {
+    from {opacity: 0}
+    to {opacity: 1}
+}
+
+.ls-menu-container:hover {
+    background-color: rgba(26, 57, 96, 0.1);
+    opacity: 1;
+    cursor: pointer;
+}
+
+.ls-menu-img {
+    width: 25px;
+    height: 25px;
+    margin-left: 22px;
+    margin-right: 10px;
+}
+
+/* Search Container */
+.ls-search-container {
+    border-top: 1px solid rgba(28, 55, 90, 0.16);
+    border-bottom: 1px solid rgba(28, 55, 90, 0.16);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Button */
+.leftSideMenuButton {
+    width: 70%;
+    height: 30px;
+    color: #1676f3;
+    font-weight: 600;
+}

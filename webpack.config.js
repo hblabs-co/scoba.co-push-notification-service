@@ -1,6 +1,6 @@
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const path = require('path')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
 module.exports = {
   entry: './frontend/src/index.js',
@@ -21,14 +21,6 @@ module.exports = {
         }
       },
       {
-        test: /\.(js|jsx)$/,
-        exclude: /node_modules/,
-        enforce: 'pre',
-        use: {
-          loader: 'eslint-loader'
-        }
-      },
-      {
         test: /\.html$/,
         use: {
           loader: 'html-loader'
@@ -36,11 +28,7 @@ module.exports = {
       },
       {
         test: /\.(s*)css$/,
-        use: [
-          { loader: MiniCssExtractPlugin.loader },
-          'css-loader',
-          'sass-loader'
-        ]
+        use: [{ loader: MiniCssExtractPlugin.loader }, 'css-loader', 'sass-loader']
       },
       {
         test: /\.(png|jpe?g|gif)$/,
@@ -62,4 +50,4 @@ module.exports = {
       filename: 'assets/[name].css'
     })
   ]
-};
+}

@@ -1,16 +1,66 @@
 import React from 'react'
 import { Provider } from 'react-redux'
 import { ReduxStore } from '../actions'
+import '../assets/styles/MainApp.scss'
+import { MainHeader, LeftSideMenu, Dashboard, Statistics, Settings } from '.'
 
 export default class MainApp extends React.Component {
-  hola = () => {
-    console.log('hola')
+  constructor(props) {
+    super(props)
+    this._maxMenuWidth = '250px'
+    this._minMenuWidth = '70px'
+    this.state = {
+      _menuVisible: true,
+      headerTitle: 'Default App Header Title'
+    }
+  }
+
+  getMainAppWidth = () => {
+    const { _menuVisible } = this.state
+    return _menuVisible ? this._maxMenuWidth : this._minMenuWidth
+  }
+
+  handleOpenOrClose = (event) => {
+    this.setState((prevState, props) => ({
+      _menuVisible: !prevState._menuVisible
+    }));
+  }
+
+  handleMenuSelection = (event, menu) => {
+    this.setState({ headerTitle: menu.title })
+  }
+
+  switchContent = () => {
+    switch (this.state.headerTitle) {
+      case 'Dashboard':
+        return <Dashboard />
+      /*case 'Estadísticas':
+        return <Statistics />
+      case 'Configuraciones':
+        return <Settings />*/
+      default:
+        return <Dashboard />
+    }
   }
 
   render() {
+    const { headerTitle, _menuVisible } = this.state
+
     return (
       <Provider store={ReduxStore.getStore()}>
-        <div className="hola">Hola Mundo desde React Components</div>
+
+        <div className="App">
+          <LeftSideMenu
+            openOrClose={this.handleOpenOrClose}
+            menuVisible={_menuVisible}
+            onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
+          />
+
+          <div className='mainAppContainer'>
+            <MainHeader title={headerTitle} />
+            {this.switchContent()}
+          </div>
+        </div>
       </Provider>
     )
   }

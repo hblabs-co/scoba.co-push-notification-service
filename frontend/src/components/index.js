@@ -1,2 +1,7 @@
-export { default as TestComponent } from './TestComponent'
+// eslint-disable-next-line import/no-cycle
 export { default as MainApp } from './MainApp'
+export { default as MainHeader } from './MainHeader'
+export { default as LeftSideMenu } from './LeftSideMenu'
+export { default as Dashboard } from './Dashboard'
+export { default as Settings } from './Settings'
+export { default as Statistics } from './Statistics'

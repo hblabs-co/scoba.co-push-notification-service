@@ -2,7 +2,7 @@ const INITIAL_STATE = {
   /*data: [],
   publications : [],
   issueList: []*/
-};
+}
 
 const TestReducer = (state = INITIAL_STATE, action) => {
   switch (action.type) {
@@ -17,8 +17,8 @@ const TestReducer = (state = INITIAL_STATE, action) => {
       case 'FETCH_ISSUE_DATA':
           return {...state, id: action.id, issueList: action.payload }*/
     default:
-      return state;
+      return state
   }
-};
+}
 
-export default TestReducer;
+export default TestReducer
