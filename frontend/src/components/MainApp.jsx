@@ -10,6 +10,7 @@ export default class MainApp extends React.Component {
     super(props)
     this._maxMenuWidth = '250px'
     this._minMenuWidth = '70px'
+    this.screenMonitor = new ScreenDimensionMonitor(this)
     this.state = {
       _menuVisible: true,
       headerTitle: 'Default App Header Title'
@@ -17,12 +18,15 @@ export default class MainApp extends React.Component {
   }
 
   componentDidMount() {
-    // trigger Function on Resize for app 
-    ScreenDimensionMonitor.rerenderOnResize(this)
+  }
+
+  componentWillUnmount() {
+    this.screenMonitor.deleteInstace()
+    delete this.screenMonitor
   }
 
   handleOpenOrClose = (event) => {
-    if (ScreenDimensionMonitor.isSmallScreen()) {
+    if (this.screenMonitor.isSmallScreen()) {
 
     } else {
       this.setState((prevState, props) => ({
@@ -56,7 +60,7 @@ export default class MainApp extends React.Component {
 
         <div className="App">
           {
-            !ScreenDimensionMonitor.isSmallScreen() && <LeftSideMenu
+            !this.screenMonitor.isSmallScreen() && <LeftSideMenu
               openOrClose={this.handleOpenOrClose}
               menuVisible={_menuVisible}
               onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
