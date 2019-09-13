@@ -1,9 +1,8 @@
+import ScreenDimensionsMonitor from './ScreenDimensionsMonitor'
 
-class ScreenDimensionsMonitor {
+class ScreenDimensions {
     constructor(appRef) {
       this.appRef = appRef
-      this.width = 0
-      this.height = 0
       this._isSmallScreen = false
       this.didSetSmall = false
       this.iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
@@ -13,9 +12,9 @@ class ScreenDimensionsMonitor {
 
     getInstace = () => this
 
-    getScreenWidth = () =>  this.width
+    getScreenWidth = () => ScreenDimensionsMonitor.getWidth()
 
-    getScreenHeight = () => this.height
+    getScreenHeight = () => ScreenDimensionsMonitor.getHeight()
 
     isSmallScreen = () => {
       return this._isSmallScreen
@@ -23,27 +22,19 @@ class ScreenDimensionsMonitor {
 
     updateWindowDimensionsFirstTime = () => {
       if (this.iOS) {
-        this.width = screen.width
-        this.height = screen.height
+        ScreenDimensionsMonitor.setWidth(screen.width)
+        ScreenDimensionsMonitor.setHeight(screen.height)
       } else {
-        this.width = window.innerWidth
-        this.height = window.innerHeight
+        ScreenDimensionsMonitor.setWidth(window.innerWidth)
+        ScreenDimensionsMonitor.setHeight(window.innerHeight)
       }
-      this._isSmallScreen = this.width < '600'
-      console.log(this.width)
+      this._isSmallScreen = ScreenDimensionsMonitor.getWidth() < '600'
+      ScreenDimensionsMonitor.setSmallScreen(this._isSmallScreen)
     }
 
     updateWindowDimensions = () => {
 
-      if (this.iOS) {
-        this.width = screen.width
-        this.height = screen.height
-      } else {
-        this.width = window.innerWidth
-        this.height = window.innerHeight
-      }
-      
-      this._isSmallScreen = this.width < '600'
+      this.updateWindowDimensionsFirstTime()
 
       if (this._isSmallScreen && !this.didSetSmall) {
         this.didSetSmall = true
@@ -61,4 +52,4 @@ class ScreenDimensionsMonitor {
     }
 }
 
-export default ScreenDimensionsMonitor
+export default ScreenDimensions

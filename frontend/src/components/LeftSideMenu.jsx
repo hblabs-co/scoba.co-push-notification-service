@@ -11,15 +11,9 @@ export default class LeftSideMenu extends React.Component {
     this._minMenuWidth = '70px'
     this.appName = 'Servicio de Notificaciones Push'
     this.logo = require(`../assets/img/notification.png`)
-    this._staticMenus = [
-      { title: 'Dashboard', icon: require(`../assets/img/dashboard.png`) },
-      { title: 'Estadísticas', icon: require(`../assets/img/statistics.png`) },
-      { title: 'Configuraciones', icon: require(`../assets/img/settings.png`) }
-    ]
   }
 
   componentDidMount() {
-    this.props.onMenuSelect(null, this._staticMenus[0])
   }
 
   getMenuWidth = () => {
@@ -41,7 +35,7 @@ export default class LeftSideMenu extends React.Component {
   }
 
   renderMenus = () => {
-    return this._staticMenus.map((menu, index) => {
+    return this.props.menus.map((menu, index) => {
       return (
         <div
           key={`menu_${index}`}

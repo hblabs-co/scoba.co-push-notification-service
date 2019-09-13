@@ -2,22 +2,30 @@ import React from 'react'
 import { Provider } from 'react-redux'
 import { ReduxStore } from '../actions'
 import '../assets/styles/MainApp.scss'
-import { MainHeader, LeftSideMenu, Dashboard, Statistics, Settings } from '.'
-import { ScreenDimensionMonitor } from '../helpers'
+import { MainHeader, LeftSideMenu, TopDropDownMenu, Dashboard, Statistics, Settings } from '../components'
+import { ScreenDimensions } from '../helpers'
 
 export default class MainApp extends React.Component {
   constructor(props) {
     super(props)
     this._maxMenuWidth = '250px'
     this._minMenuWidth = '70px'
-    this.screenMonitor = new ScreenDimensionMonitor(this)
+    this.screenMonitor = new ScreenDimensions(this)
+    this.mainDropDownMenu = React.createRef();
+    this.dafaultHeaderTitle = 'Default App Header Title'
     this.state = {
       _menuVisible: true,
-      headerTitle: 'Default App Header Title'
+      headerTitle: this.dafaultHeaderTitle
     }
+    this._staticMenus = [
+      { title: 'Dashboard', icon: require(`../assets/img/dashboard.png`) },
+      { title: 'Estadísticas', icon: require(`../assets/img/statistics.png`) },
+      { title: 'Configuraciones', icon: require(`../assets/img/settings.png`) }
+    ]
   }
 
   componentDidMount() {
+    this.setState({ headerTitle: this._staticMenus[0].title })
   }
 
   componentWillUnmount() {
@@ -26,17 +34,15 @@ export default class MainApp extends React.Component {
   }
 
   handleOpenOrClose = (event) => {
-    if (this.screenMonitor.isSmallScreen()) {
-
-    } else {
-      this.setState((prevState, props) => ({
-        _menuVisible: !prevState._menuVisible
-      }));
-    }
+    this.setState((prevState, props) => ({
+      _menuVisible: !prevState._menuVisible
+    }));
   }
 
   handleMenuSelection = (event, menu) => {
-    this.setState({ headerTitle: menu.title })
+    if (this.state.headerTitle !== this.dafaultHeaderTitle) {
+      this.setState({ headerTitle: menu.title })
+    }
   }
 
   switchContent = () => {
@@ -61,15 +67,32 @@ export default class MainApp extends React.Component {
         <div className="App">
           {
             !this.screenMonitor.isSmallScreen() && <LeftSideMenu
-              openOrClose={this.handleOpenOrClose}
+              menus={this._staticMenus}
               menuVisible={_menuVisible}
+              openOrClose={this.handleOpenOrClose}
               onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
             />
           }
 
           <div className='mainAppContainer'>
-            <MainHeader title={headerTitle} />
+            <MainHeader
+              menuVisible={_menuVisible}
+              openOrClose={this.handleOpenOrClose}
+              dropDownMenuRef={this.mainDropDownMenu}
+              title={headerTitle}
+            />
+            {
+              this.screenMonitor.isSmallScreen() && <TopDropDownMenu
+                ref={this.mainDropDownMenu}
+                menus={this._staticMenus}
+                menuVisible={_menuVisible}
+                openOrClose={this.handleOpenOrClose}
+                onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
+              />
+            }
             {this.switchContent()}
+
+
           </div>
         </div>
       </Provider>

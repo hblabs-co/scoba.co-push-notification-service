@@ -19,3 +19,33 @@
     font-size: 22px;
     font-weight: 600;   
 }
+
+/* Small Screens */
+@media only screen and (max-device-width : 500px), 
+    screen and (max-width: 600px) {
+        .mhome-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: #193b670d;   
+            justify-content: space-between;
+            margin-top: 10vh;
+            padding: 5%;
+            padding-top: 0%;
+            padding-bottom: 0%;
+            height: calc(100% - 10vh);
+            width: 90%;
+            max-width: 90%;
+            -webkit-animation-name: titleOpacity; /* Safari 4.0 - 8.0 */
+            -webkit-animation-duration: 2s; /* Safari 4.0 - 8.0 */
+            animation-name: titleOpacity;
+            animation-duration: 2s;
+         
+        }
+
+        .helmer {
+            font-size: 3vh;
+            font-weight: 600;   
+        }
+}

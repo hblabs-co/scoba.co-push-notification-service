@@ -1,0 +1,75 @@
+
+/* Small Screens */
+@media only screen and (max-device-width : 500px), 
+    screen and (max-width: 600px) {
+        .mainContainerDropDown {
+            width: 100%;
+            background-color: white;
+            position: absolute;
+            top: -40%;
+        }
+
+        .dd-menu-container {
+            justify-content: flex-start;
+            align-items: center;
+            display: flex;
+            width: inherit;
+            font-weight: 500;
+            height: 8vh;
+            margin-top: 1vh;
+            opacity: 0.6;
+        }
+
+        .dd-menu-img {
+            width: 4vh;
+            height: 4vh;
+            margin-left: 4vh;
+            margin-right: 4vh;
+        }
+
+        .dd-menu-title {
+            font-size: 2.5vh;
+            color: black
+        }
+
+        .menuOnDisappear {
+            top: -40%;
+            -webkit-animation-duration: 0.5s; /* Safari 4.0 - 8.0 */
+            animation-duration: 0.5s;
+            -webkit-animation-name: topOnDisappearAnimation; /* Safari 4.0 - 8.0 */
+            animation-name: topOnDisappearAnimation;
+
+        }
+
+        .menuOnAppear {
+            top: calc(0% + 10vh);
+            -webkit-animation-duration: 0.5s; /* Safari 4.0 - 8.0 */
+            animation-duration: 0.5s;
+            -webkit-animation-name: topOnAppearAnimation; /* Safari 4.0 - 8.0 */
+            animation-name: topOnAppearAnimation;
+        }
+
+        /* Safari 4.0 - 8.0 */
+        @-webkit-keyframes topOnAppearAnimation {
+            from {top: -40%}
+            to {top: calc(0% + 10vh)}
+        }
+        
+        /* Standard syntax */
+        @keyframes topOnAppearAnimation {
+            from {top: -40%}
+            to {top: calc(0% + 10vh)}
+        }
+
+        /* Safari 4.0 - 8.0 */
+        @-webkit-keyframes topOnDisappearAnimation {
+            from {top: calc(0% + 10vh)}
+            to {top: -40%}
+        }
+        
+        /* Standard syntax */
+        @keyframes topOnDisappearAnimation {
+            from {top: calc(0% + 10vh)}
+            to {top: -40%}
+        }
+}
