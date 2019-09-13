@@ -1,11 +1,11 @@
 import React from 'react'
-import { Provider } from 'react-redux'
-import { ReduxStore } from '../actions'
+import { connect } from 'react-redux';
+import * as AllActions from '../actions'
 import '../assets/styles/MainApp.scss'
 import { MainHeader, LeftSideMenu, TopDropDownMenu, Dashboard, Statistics, Settings } from '../components'
 import { ScreenDimensions } from '../helpers'
 
-export default class MainApp extends React.Component {
+class MainApp extends React.Component {
   constructor(props) {
     super(props)
     this._maxMenuWidth = '250px'
@@ -26,6 +26,7 @@ export default class MainApp extends React.Component {
 
   componentDidMount() {
     this.setState({ headerTitle: this._staticMenus[0].title })
+    this.props.listenServer()
   }
 
   componentWillUnmount() {
@@ -62,40 +63,39 @@ export default class MainApp extends React.Component {
     const { headerTitle, _menuVisible } = this.state
 
     return (
-      <Provider store={ReduxStore.getStore()}>
+      <div className="App">
+        {
+          !this.screenMonitor.isSmallScreen() && <LeftSideMenu
+            menus={this._staticMenus}
+            menuVisible={_menuVisible}
+            openOrClose={this.handleOpenOrClose}
+            onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
+          />
+        }
 
-        <div className="App">
+        <div className='mainAppContainer'>
+          <MainHeader
+            menuVisible={_menuVisible}
+            openOrClose={this.handleOpenOrClose}
+            dropDownMenuRef={this.mainDropDownMenu}
+            title={headerTitle}
+          />
           {
-            !this.screenMonitor.isSmallScreen() && <LeftSideMenu
+            this.screenMonitor.isSmallScreen() && <TopDropDownMenu
+              ref={this.mainDropDownMenu}
               menus={this._staticMenus}
               menuVisible={_menuVisible}
               openOrClose={this.handleOpenOrClose}
               onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
             />
           }
+          {this.switchContent()}
 
-          <div className='mainAppContainer'>
-            <MainHeader
-              menuVisible={_menuVisible}
-              openOrClose={this.handleOpenOrClose}
-              dropDownMenuRef={this.mainDropDownMenu}
-              title={headerTitle}
-            />
-            {
-              this.screenMonitor.isSmallScreen() && <TopDropDownMenu
-                ref={this.mainDropDownMenu}
-                menus={this._staticMenus}
-                menuVisible={_menuVisible}
-                openOrClose={this.handleOpenOrClose}
-                onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
-              />
-            }
-            {this.switchContent()}
-
-
-          </div>
         </div>
-      </Provider>
+      </div>
     )
   }
 }
+
+export default connect(null, AllActions)(MainApp)
+

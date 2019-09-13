@@ -1,8 +1,8 @@
 /*const os = require('os')
 console.log(os.networkInterfaces().en0[0].address)
 console.log(process.pid)*/
-//const io = require('socket.io')
-//const http = require('http')
+const socketIO = require('socket.io')({ path: '/socket_connection' })
+const http = require('http')
 
 import { PNSConfig } from './config';
 import * as Middlewares from './utils';
@@ -78,7 +78,14 @@ class PNSMainServer {
 
     this.app.use(Middlewares.notFoundHandler);
 
-    this.app.listen(PNSConfig.getAppPort(), () => {
+    const mainServer = http.createServer(this.app)
+    this.socketsHandler = socketIO.attach(mainServer)
+
+    this.socketsHandler.on('connection', socket => {
+      console.log('new socket connection ' , socket.id)
+    })
+
+    mainServer.listen(PNSConfig.getAppPort(), () => {
       console.log(`Listenning on Locallhost ${PNSConfig.getAppPort()}`);
     });
   };
