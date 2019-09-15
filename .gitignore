@@ -3,6 +3,7 @@
 /frontend/dist
 /.pnp
 .pnp.js
+backend/services/AuthKey_323KQD779F_public.p8
 
 # testing
 /coverage
@@ -22,4 +23,3 @@ yarn-debug.log*
 yarn-error.log*
 **/logs
 
-.p8
