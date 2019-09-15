@@ -3,6 +3,7 @@ console.log(os.networkInterfaces().en0[0].address)
 console.log(process.pid)*/
 const socketIO = require('socket.io')({ path: '/socket_connection' })
 const http = require('http')
+const bodyParser = require('body-parser')
 
 import { PNSConfig } from './config';
 import * as Middlewares from './utils';
@@ -17,6 +18,7 @@ class PNSMainServer {
     this.app = express();
     this.corsOptions = { origin: 'http://example.com' }; // change on production
     this.app.use(this.getCors());
+    this.app.use(bodyParser.json())
     this.mainAPIRouter = new PNSMainAPI(this.app);
 
     if (!PNSConfig.isProductionMode()){
@@ -39,10 +41,6 @@ class PNSMainServer {
     }
 
     this.start();
-
-    //this.mainServer = http.createServer(this.app)
-    //this.socketIO = io(this.mainServer);
-    //this.app.set('socketio', this.socketIO);
   }
 
   getCors = () => {

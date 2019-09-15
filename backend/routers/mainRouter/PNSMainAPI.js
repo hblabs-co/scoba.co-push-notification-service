@@ -1,17 +1,18 @@
 import { validationHandler, testEndpointSchema } from '../../utils';
-
 const express = require('express');
+import { APNService } from '../../services/index'
+
 
 export default class PNSMainAPI {
   constructor(expressApp) {
-    this.ensureApp(expressApp);
-    this.router = express.Router();
-    expressApp.use('/pns/api/v1/test', this.router);
-
+    this.ensureApp(expressApp)
+    this.router = express.Router()
+    expressApp.use('/pns/api/v1', this.router);
     // iniciar un servicio que procese la logica para las diferetntes subrutas
     // por ejmplo
     // const myService = new myService();
     // const movies = await myService.getMovies({ args });
+
 
     this.router.get('/', async function(req, res, next) {
       try {
@@ -39,6 +40,22 @@ export default class PNSMainAPI {
         });
       }
     );
+
+
+    this.router.post('/schedule_notification', async function(req, res, next) {
+      // 1. validate
+      // 2. send request to APNs
+      // 3. retrive a response to User 
+      const { body: rawBody } = req
+      try {
+        const payload = { aps : { alert : rawBody, category : 'TEST_NOTIFICATION' } }
+        const deviceToken = '1b4d1acf8ae49075d0168330ac694b1d54820416cf4330f708657b54a619bd87'
+        APNService.createRequest(payload, deviceToken, 'PNSTest')
+        res.status(200).json({ message: 'New notification was successfully scheduled'})
+      } catch (err) {
+        next(err);
+      }
+    });
   }
 
   ensureApp = expressApp => {
