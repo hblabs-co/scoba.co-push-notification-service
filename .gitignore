@@ -3,7 +3,7 @@
 /frontend/dist
 /.pnp
 .pnp.js
-backend/services/AuthKey_323KQD779F_public.p8
+backend/services/AuthKey_323KQD779F.p8
 
 # testing
 /coverage
