@@ -2,8 +2,9 @@
 console.log(os.networkInterfaces().en0[0].address)
 console.log(process.pid)*/
 const socketIO = require('socket.io')({ path: '/socket_connection' })
-const http = require('http')
+const https = require('https')
 const bodyParser = require('body-parser')
+const path = require("path");
 
 import { PNSConfig } from './config';
 import * as Middlewares from './utils';
@@ -16,7 +17,7 @@ const cors = require('cors');
 class PNSMainServer {
   constructor() {
     this.app = express();
-    this.corsOptions = { origin: 'http://example.com' }; // change on production
+    this.corsOptions = { origin: 'https://example.com' }; // change on production
     this.app.use(this.getCors());
     this.app.use(bodyParser.json())
     this.mainAPIRouter = new PNSMainAPI(this.app);
@@ -28,7 +29,7 @@ class PNSMainServer {
       const webpackHotMiddleware = require('webpack-hot-middleware');
       const compiler = webpack(webpackConfig);
       const serverConfig = {
-        contentBase: `http://localhost${PNSConfig.getAppPort()}`,
+        contentBase: `https://localhost${PNSConfig.getAppPort()}`,
         port: PNSConfig.getAppPort(),
         publicPath: webpackConfig.output.publicPath,
         hot: true,
@@ -56,6 +57,7 @@ class PNSMainServer {
     this.app.use(Middlewares.errorHandler);
     this.app.use(express.json());
 
+    this.app.use(express.static(path.resolve(__dirname, './static')));
     this.app.get('/', (req, res) => {
       res.send(`<!DOCTYPE html>
       <html>
@@ -73,10 +75,10 @@ class PNSMainServer {
       
       </html>`);
     });
-
+    
     this.app.use(Middlewares.notFoundHandler);
 
-    const mainServer = http.createServer(this.app)
+    const mainServer = https.createServer(PNSConfig.getHttpsOptions(), this.app)
     this.socketsHandler = socketIO.attach(mainServer)
 
     this.socketsHandler.on('connection', socket => {

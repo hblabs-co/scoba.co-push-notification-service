@@ -48,7 +48,9 @@ class APNService extends APNSHelper {
             ':method': 'POST', 
             ':path': `/3/device/${deviceToken}`,
             'authorization' : this.getActualAppleAPNSToken(),
-            'apns-topic': this.getRegisteredApp(appName).bundleID
+            'apns-topic': this.getRegisteredApp(appName).bundleID,
+            'apns-push-type' : 'alert', // it could be 'background',
+            //'apns-expiration' : UNIX TIMESTAMP
         })
 
         req.on('response', (headers, flags) => {

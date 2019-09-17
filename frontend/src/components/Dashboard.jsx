@@ -1,6 +1,8 @@
 import React from 'react';
 import '../assets/styles/Dashboard.scss';
 import * as AllActions from '../actions'
+import { connect } from 'react-redux';
+
 
 class Dashboard extends React.Component {
     constructor(props) {

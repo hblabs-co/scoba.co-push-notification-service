@@ -15,6 +15,7 @@ export default class PNSMainAPI {
 
 
     this.router.get('/', async function(req, res, next) {
+      console.log('path / alcnazado')
       try {
         res.status(200).json({
           data: 'data from /pns/api/v1/test without validations',
