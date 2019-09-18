@@ -1,6 +1,8 @@
 var cron = require('node-cron')
 var jwt = require('jsonwebtoken')
 
+import { PNSLogger } from '../config'
+
 export default class APNSHelper {
 
     constructor() {
@@ -22,12 +24,14 @@ export default class APNSHelper {
 
     setAppleTeamID = (teamID) => {
         this._appleTeamID = teamID
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Apple developer programm Team was set. Team ID -> \x1b[35m${teamID}\x1b[0m`)
     }
 
     getAppleTeamID = () => this._appleTeamID
  
     setAppleClient = (client) => {
         this.appleAPNSClient = client
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS HTTP2 client Session was successfully set`)
     } 
 
     getAppleClient = () => this.appleAPNSClient
@@ -38,25 +42,27 @@ export default class APNSHelper {
 
     setApplePublicKey = (key) => {
         this._applePublicKey = key 
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS public key was set. Public key -> \x1b[35m${key}\x1b[0m`)
     }
 
     getApplePublicKey = () => this._applePublicKey
 
     setApplePrivateKey = (key) => {
         this._applePrivateKey = key 
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS private key was set.`)
     }
 
     getApplePrivateKey = () => this._applePrivateKey
 
     handleStreamEnd = (data) => {
         if (data) {
-            console.log('EndStream', this.data)
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS EndStream -> ${data}`)
         }
         // LOG the end of this stream
     }
 
     handleStreamPush = (resHeader) => {
-        console.log('resheaders', resHeader)
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS resHeaders -> ${resHeader}`)
     } 
 
     handleStreamData = (chunk, data) => {
@@ -72,12 +78,14 @@ export default class APNSHelper {
 
     initTokenGenerationTask = () => {
         this._actualAppleAPNSToken = 'bearer ' + this.createJSONWebToken()
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`)
         this._appleTokenGenerationTask = cron.schedule('0 */30 * * * *', () => {
             this._actualAppleAPNSToken = 'bearer ' + this.createJSONWebToken()
-            console.log(this._actualAppleAPNSToken)
-            //DpLogger.info(`Data was successfully sent throw SocketIO to the client with socketID = ${socket.id}`)
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`)
         } , { scheduled: false })
         this._appleTokenGenerationTask.start()
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS token generation task was successfully started`)
+
     }
 
 }

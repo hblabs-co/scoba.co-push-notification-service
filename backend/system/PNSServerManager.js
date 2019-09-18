@@ -1,0 +1,117 @@
+import { PNSConfig, PNSLogger } from '../config'
+import { PNSSocketsManager } from '../system'
+import { APNService } from '../services'
+import * as Middlewares from '../utils'
+import webpack from 'webpack'
+
+const express = require('express')
+const path = require("path")
+
+class PNSServerManager {
+    constructor() {
+        this.app = null
+        this.server = null
+        this.socketsManager = null
+        this.routers = []
+        this.apnsManager = null
+    }
+
+    getApp = () => this.app
+
+    setApp = (expressApp) => {
+        if(!this.app || expressApp === null) {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Setting express app`)
+            this.app = expressApp
+        } else {
+            throw new Error('An Express App instance was already set to PNSServerManager')
+        }
+    }
+
+    getServer = () => this.server
+
+    setServer = (server) => {
+        if (!this.server || server === null) {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Setting the HTTPS server instance`)
+            this.server = server
+        } else {
+            throw new Error('A server was already set.')
+        }
+    }
+
+    getSocketsManager = () => this.socketsManager
+
+    configSockets = () => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig SocketIO for biderectional comunication`)
+        this.socketsManager = new PNSSocketsManager()
+    }
+
+    serveReactApp = () => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Serving the Frontend React App through the Express Server and a Webpack config`)
+        
+        if (!PNSConfig.isProductionMode()){
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mDEVELOPMENT MODE\x1b[0m`)
+            const webpackConfig = require('../../webpack.config')
+            const webpackDevMiddleware = require('webpack-dev-middleware')
+            const webpackHotMiddleware = require('webpack-hot-middleware')
+            const compiler = webpack(webpackConfig);
+            const serverConfig = {
+              contentBase: `https://localhost${PNSConfig.getAppPort()}`,
+              port: PNSConfig.getAppPort(),
+              publicPath: webpackConfig.output.publicPath,
+              hot: true,
+              historyApiFallback: true,
+              stats: { colors: true },
+            }
+            this.getApp().use(webpackDevMiddleware(compiler, serverConfig))
+            this.getApp().use(webpackHotMiddleware(compiler))
+            this.getApp().get('/', (req, res) => {
+                res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
+            })
+
+        } else {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mPRODUCTION MODE\x1b[0m`)
+            throw new Error ('Production Mode for serving React App was not configurated.')
+        }
+
+        
+    }
+
+    start = () => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Starting HTTPS App Server`)
+        this.getServer().listen(PNSConfig.getAppPort(), () => {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Server was successfully started and is\x1b[1m listenning on port ${PNSConfig.getAppPort()}\x1b[0m`)
+
+            // Conect APNS Service
+            this.apnsManager = new APNService()
+        })
+    }
+
+    configMiddlewares = () => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig middlewares`)
+
+        // middleware to log error still missing
+        this.getApp().use(Middlewares.wrapErrors)
+        this.getApp().use(Middlewares.errorHandler)
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Error Wrapers and Error Handler Middlewares were successfully set`)
+        const staticPath = path.resolve(__dirname, '../static')
+        this.getApp().use(express.static(staticPath))
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Serving static files from path \x1b[35m${staticPath}\x1b[0m`)
+        this.getApp().use(Middlewares.notFoundHandler)
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m PathNotFound Middleware was successfully set`)
+    }
+
+    addRouter = (name, router) => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Adding the router named \x1b[34m${name}\x1b[0m to ServerApp`)
+        const r = { name, router }
+        this.routers.push(r)
+    }
+
+    configAppCors = () => {
+        if (this.getApp()) {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configuring app cors policies`)
+            this.getApp().use(PNSConfig.getCors())
+        }
+    }
+}
+
+export default new PNSServerManager()

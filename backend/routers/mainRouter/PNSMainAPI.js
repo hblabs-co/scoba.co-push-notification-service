@@ -1,13 +1,18 @@
 import { validationHandler, testEndpointSchema } from '../../utils';
 const express = require('express');
 import { APNService } from '../../services/index'
+import { PNSServerManager } from '../../system'
+import { PNSLogger } from '../../config'
 
 
 export default class PNSMainAPI {
-  constructor(expressApp) {
-    this.ensureApp(expressApp)
+  constructor() {
+    PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Creating a new instance of PNSMainAPI`)
+    this.ensureApp(PNSServerManager.getApp())
+    PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Creating the router`)
     this.router = express.Router()
-    expressApp.use('/pns/api/v1', this.router);
+    PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configuring the router`)
+    PNSServerManager.getApp().use('/pns/api/v1', this.router);
     // iniciar un servicio que procese la logica para las diferetntes subrutas
     // por ejmplo
     // const myService = new myService();
@@ -59,7 +64,7 @@ export default class PNSMainAPI {
     });
   }
 
-  ensureApp = expressApp => {
+  ensureApp = (expressApp) => {
     if (!expressApp) {
       throw new Error(
         'Class named PNSMainAPI must be intiatate with an expressApp object as param'

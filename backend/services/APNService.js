@@ -3,11 +3,13 @@ const fs = require('fs');
 const path = require("path");
 import { PNSConfig } from '../config/index'
 import APNSHelper from './APNSHelper'
+import { PNSLogger } from '../config'
 
-class APNService extends APNSHelper {
+export default class APNService extends APNSHelper {
 
     constructor() {
         super()
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Creating a Instance of APNService`)
         this._mobileApps = []
         this.setAppleTeamID('7M85385XWX')
         this.setApplePublicKey('323KQD779F')
@@ -20,17 +22,30 @@ class APNService extends APNSHelper {
 
     getInstance = () => this
 
-    getAppleKeyFile = () => path.resolve(__dirname, './AuthKey_323KQD779F.p8')
+    getAppleKeyFile = () => {
+        const keyPath = path.resolve(__dirname, './AuthKey_323KQD779F.p8')
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Getting APNS private key intern path -> \x1b[35m${keyPath}\x1b[0m`)
+        return keyPath
+    }
     
     getAppleServer = () => {
+        const address = this.getAppleDevelopmentServerAddress()
         if (PNSConfig.isProductionMode()){
-            return this.getAppleProductionServerAddress()
+            address = this.getAppleProductionServerAddress()
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Getting APNS production server address -> \x1b[35m${address}\x1b[0m`)
+            return address
         }
-        return this.getAppleDevelopmentServerAddress()
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Getting APNS development server address -> \x1b[35m${address}\x1b[0m`)
+        return address
     }
 
     configAppleAPNSClient = () => {
+        this.getAppleClient().on('connect', (session, socket) => {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Client successfully connected`)
+        })
+
         this.getAppleClient().on('stream', (stream, reqHeader) => {
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Client new stream from APNS Server`)
             var data = []
             stream.on('data', (chunk) => this.handleStreamData(chunk, data))
             stream.on('push', this.handleStreamPush)
@@ -38,7 +53,7 @@ class APNService extends APNSHelper {
         })
 
         this.getAppleClient().on('error', (err) => {
-            console.log("error on Http2 Connection", err)
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Client connection error. Session will be closed. Error -> ${err}`)
             this.getAppleClient().close()
         })
     }
@@ -55,7 +70,7 @@ class APNService extends APNSHelper {
 
         req.on('response', (headers, flags) => {
             for (const name in headers) {
-                console.log('Req Response-Headers',`${name}: ${headers[name]}`)
+                PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Request Response-Headers ${name}: ${headers[name]}`)
             }
         })
 
@@ -63,10 +78,10 @@ class APNService extends APNSHelper {
         let data = ''
         req.on('data', (chunk) => { data += chunk; })
         req.on('error', (err) => {
-            console.log('Req Error', `${err}`)
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Request Error -> ${err}`)
         })
         req.on('end', () => {
-            console.log('Req End', `${data}`)
+            PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Request End ${data}`)
             req.destroy()
         })
         req.end(JSON.stringify(payload))
@@ -81,7 +96,6 @@ class APNService extends APNSHelper {
 
     getRegisteredApp = (appName) => {
         let appFound = null
-        console.log(this._mobileApps)
         for (let i = 0; i < this._mobileApps.length; i++){
             if (this._mobileApps[i].appName === appName){
                 appFound = this._mobileApps[i]
@@ -91,5 +105,3 @@ class APNService extends APNSHelper {
         return appFound
     } 
 }
-
-export default new APNService()
