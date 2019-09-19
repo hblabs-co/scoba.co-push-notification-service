@@ -16,7 +16,12 @@ export default class PNSServerHelper {
     )
     app.use(bodyParser.json())
     app.use(express.json())
-    app.use(morgan('combined', { stream: PNSLogger.stream }))
+    morgan.token('PNSServer', () => `\x1b[35m[${this.constructor.name}]\x1b[0m`)
+    app.use(
+      morgan(':PNSServer :method :url | Status :status | Tooks :response-time ms | RemoteAddr :remote-addr ', {
+        stream: PNSLogger.stream
+      })
+    )
     PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Setting the Express App Logger`)
     return app
   }

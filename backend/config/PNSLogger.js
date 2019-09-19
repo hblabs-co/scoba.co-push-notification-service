@@ -1,5 +1,6 @@
 /* eslint-disable no-param-reassign */
 const { createLogger, format, transports } = require('winston')
+const split = require('split')
 
 const PNSLogger = createLogger({
   level: 'debug',
@@ -44,12 +45,15 @@ const PNSLogger = createLogger({
     */
 
 // create a stream object with a 'write' function that will be used by `morgan`
-PNSLogger.stream = {
+PNSLogger.stream = split().on('data', message => {
+  PNSLogger.info(message)
+})
+/*PNSLogger.stream = {
   write(message) {
     // use the 'info' log level so the output will be picked up by both transports (file and console)
     PNSLogger.info(message)
   }
-}
+}*/
 
 module.exports = PNSLogger
 
