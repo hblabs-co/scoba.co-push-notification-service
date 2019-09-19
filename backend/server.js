@@ -6,7 +6,6 @@ import { PNSServerManager, PNSServerHelper } from './system'
 import { PNSMainAPI } from './routers'
 
 class PNSServer extends PNSServerHelper {
-
   constructor() {
     super()
     PNSServerManager.setApp(this.createApp())
