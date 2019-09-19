@@ -50,6 +50,7 @@ class PNSServerManager extends PNSServerManagerHelper {
         `\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mDEVELOPMENT MODE\x1b[0m`
       )
       const webpackConfig = require('../../webpack.config')
+      webpackConfig.plugins.push(new webpack.HotModuleReplacementPlugin())
       const webpackDevMiddleware = require('webpack-dev-middleware')
       const webpackHotMiddleware = require('webpack-hot-middleware')
       const compiler = webpack(webpackConfig)
@@ -57,13 +58,17 @@ class PNSServerManager extends PNSServerManagerHelper {
         contentBase: `https://localhost${PNSConfig.getAppPort()}`,
         port: PNSConfig.getAppPort(),
         publicPath: webpackConfig.output.publicPath,
-        hot: true,
         historyApiFallback: true,
         stats: { colors: true }
       }
+
+      // Si desactivo las tres siguientes lineas de codigo, evito enviar dos Req
+      // al cargar la pagina en modo desarollo. Ademas debo activar la siguiente.
       const webpackDevInstance = webpackDevMiddleware(compiler, serverConfig)
       webpackDevInstance.waitUntilValid(this.handleWebpackCompiler)
       this.getApp().use(webpackDevInstance)
+
+      //this.getApp().use(webpackDevMiddleware(compiler, serverConfig))
       this.getApp().use(webpackHotMiddleware(compiler))
       this.getApp().get('/', (req, res) => {
         res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
@@ -72,7 +77,7 @@ class PNSServerManager extends PNSServerManagerHelper {
       PNSLogger.info(
         `\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mPRODUCTION MODE\x1b[0m`
       )
-      throw new Error('Production Mode for serving React App was not configurated.')
+      throw new Error('Production Mode for serving React App was not configurated. ')
     }
   }
 
@@ -100,7 +105,7 @@ class PNSServerManager extends PNSServerManagerHelper {
   }
 
   configMiddlewares = () => {
-    PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig middlewares`)
+    PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig middlewares `)
 
     // middleware to log error still missing
     this.getApp().use(Middlewares.wrapErrors)

@@ -3,6 +3,7 @@ import { PNSLogger } from '../config'
 
 class APNSManager {
   constructor() {
+    // TODO: error cada 30 minutos nuevo token no se esta generando correctamente
     this.apnService = new APNService()
     this.notifications = []
   }

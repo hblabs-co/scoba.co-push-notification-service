@@ -11,7 +11,7 @@ export const listenServer = () => dispatch => {
     })
     socket.on('connect', () => {
       console.log(`client socket connection established connectionID = ${socket.id}`)
-      dispatch()
+      //dispatch()
     })
 
     socket.on('NEW_DUMMY_DATA', data => {
