@@ -3,7 +3,6 @@
 /frontend/dist
 /.pnp
 .pnp.js
-backend/services/AuthKey_323KQD779F.p8
 backend/keys
 
 # testing

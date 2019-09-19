@@ -2,10 +2,11 @@ const http2 = require('http2')
 const fs = require('fs');
 const path = require("path");
 import { PNSConfig } from '../config/index'
-import APNSHelper from './APNSHelper'
+import APNServiceHelper from './APNServiceHelper'
 import { PNSLogger } from '../config'
+import { PNSServerManager } from '../system';
 
-export default class APNService extends APNSHelper {
+export default class APNService extends APNServiceHelper {
 
     constructor() {
         super()
@@ -23,8 +24,8 @@ export default class APNService extends APNSHelper {
     getInstance = () => this
 
     getAppleKeyFile = () => {
-        const keyPath = path.resolve(__dirname, './AuthKey_323KQD779F.p8')
-        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Getting APNS private key intern path -> \x1b[35m${keyPath}\x1b[0m`)
+        const keyPath = path.resolve(__dirname, '../keys/apns/AuthKey_323KQD779F.p8')
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Getting APNS private key from -> \x1b[35m${keyPath}\x1b[0m`)
         return keyPath
     }
     
@@ -69,9 +70,16 @@ export default class APNService extends APNSHelper {
         })
 
         req.on('response', (headers, flags) => {
+            let nofitication = { 
+                apnsResponseStatus: headers[':status'], 
+                notificationID : headers['apns-id']
+            }
+
             for (const name in headers) {
                 PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS Request Response-Headers ${name}: ${headers[name]}`)
             }
+
+            PNSServerManager.getAPNSManager().addNotification(nofitication)
         })
 
         req.setEncoding('utf8')

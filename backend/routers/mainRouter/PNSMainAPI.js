@@ -1,6 +1,5 @@
 import { validationHandler, testEndpointSchema } from '../../utils';
 const express = require('express');
-import { APNService } from '../../services/index'
 import { PNSServerManager } from '../../system'
 import { PNSLogger } from '../../config'
 
@@ -56,7 +55,10 @@ export default class PNSMainAPI {
       try {
         const payload = { aps : { alert : rawBody, category : 'TEST_NOTIFICATION' } }
         const deviceToken = '1b4d1acf8ae49075d0168330ac694b1d54820416cf4330f708657b54a619bd87'
-        APNService.createRequest(payload, deviceToken, 'PNSTest')
+        PNSServerManager
+          .getAPNSManager()
+          .getAPNService()
+          .createRequest(payload, deviceToken, 'PNSTest')
         res.status(200).json({ message: 'New notification was successfully scheduled'})
       } catch (err) {
         next(err);

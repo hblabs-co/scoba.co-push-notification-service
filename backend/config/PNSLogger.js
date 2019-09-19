@@ -6,7 +6,7 @@ const {
   
   const PNSLogger = createLogger({
     level: 'debug',
-    defaultMeta: { service: 'Push Notification Service' },
+    defaultMeta: { service: 'PNS' },
     format: format.combine(
       format.timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
       format(function dynamicContent (info, opts) {

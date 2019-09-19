@@ -1,6 +1,5 @@
 import { PNSConfig, PNSLogger } from '../config'
-import { PNSSocketsManager } from '../system'
-import { APNService } from '../services'
+import { PNSSocketsManager, APNSManager } from '../system'
 import * as Middlewares from '../utils'
 import webpack from 'webpack'
 
@@ -38,13 +37,6 @@ class PNSServerManager {
         }
     }
 
-    getSocketsManager = () => this.socketsManager
-
-    configSockets = () => {
-        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig SocketIO for biderectional comunication`)
-        this.socketsManager = new PNSSocketsManager()
-    }
-
     serveReactApp = () => {
         PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Serving the Frontend React App through the Express Server and a Webpack config`)
         
@@ -76,13 +68,22 @@ class PNSServerManager {
         
     }
 
+    getSocketsManager = () => this.socketsManager
+
+    configSockets = () => {
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configurig SocketIO for biderectional comunication`)
+        this.socketsManager = new PNSSocketsManager()
+    }
+
+    getAPNSManager = () => this.apnsManager
+
     start = () => {
         PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Starting HTTPS App Server`)
         this.getServer().listen(PNSConfig.getAppPort(), () => {
             PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Server was successfully started and is\x1b[1m listenning on port ${PNSConfig.getAppPort()}\x1b[0m`)
 
-            // Conect APNS Service
-            this.apnsManager = new APNService()
+            // Conect APNS Manager
+            this.apnsManager = new APNSManager()
         })
     }
 

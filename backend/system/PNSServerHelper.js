@@ -13,7 +13,8 @@ export default class PNSServerHelper {
 
     createApp = () => {
         const app = express()
-        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Creating Express App`)
+        const appMode = PNSConfig.isProductionMode() ?  'PPRODUCTION' : 'DEVELOPMENT'
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m \x1b[1m----------------- || Creating Express App in \x1b[35m${appMode} MODE\x1b[0m \x1b[1m|| -----------------\x1b[0m`)
         app.use(bodyParser.json())
         app.use(express.json())
         app.use(morgan('combined', { stream: PNSLogger.stream }))

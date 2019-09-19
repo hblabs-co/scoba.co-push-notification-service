@@ -3,7 +3,7 @@ var jwt = require('jsonwebtoken')
 
 import { PNSLogger } from '../config'
 
-export default class APNSHelper {
+export default class APNServiceHelper {
 
     constructor() {
         
@@ -84,7 +84,7 @@ export default class APNSHelper {
             PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`)
         } , { scheduled: false })
         this._appleTokenGenerationTask.start()
-        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS token generation task was successfully started`)
+        PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m APNS token generation task was successfully started. New Token will be generated every 30 mins`)
 
     }
 
