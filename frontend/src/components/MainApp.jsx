@@ -1,9 +1,13 @@
 import React from 'react'
-import { connect } from 'react-redux';
+import { connect } from 'react-redux'
 import * as AllActions from '../actions'
 import '../assets/styles/MainApp.scss'
-import { MainHeader, LeftSideMenu, TopDropDownMenu, Dashboard, Statistics, Settings } from '../components'
+import { MainHeader, LeftSideMenu, TopDropDownMenu, Dashboard, Statistics, Settings } from './index'
 import { ScreenDimensions } from '../helpers'
+
+const dashboardIcon = require('../assets/img/dashboard.png')
+const statisticsIcon = require('../assets/img/statistics.png')
+const settingsIcon = require('../assets/img/settings.png')
 
 class MainApp extends React.Component {
   constructor(props) {
@@ -11,16 +15,16 @@ class MainApp extends React.Component {
     this._maxMenuWidth = '250px'
     this._minMenuWidth = '70px'
     this.screenMonitor = new ScreenDimensions(this)
-    this.mainDropDownMenu = React.createRef();
+    this.mainDropDownMenu = React.createRef()
     this.dafaultHeaderTitle = 'Default App Header Title'
     this.state = {
       _menuVisible: true,
       headerTitle: this.dafaultHeaderTitle
     }
     this._staticMenus = [
-      { title: 'Dashboard', icon: require(`../assets/img/dashboard.png`) },
-      { title: 'Estadísticas', icon: require(`../assets/img/statistics.png`) },
-      { title: 'Configuraciones', icon: require(`../assets/img/settings.png`) }
+      { title: 'Dashboard', icon: dashboardIcon },
+      { title: 'Estadísticas', icon: statisticsIcon },
+      { title: 'Configuraciones', icon: settingsIcon }
     ]
   }
 
@@ -34,10 +38,10 @@ class MainApp extends React.Component {
     delete this.screenMonitor
   }
 
-  handleOpenOrClose = (event) => {
+  handleOpenOrClose = event => {
     this.setState((prevState, props) => ({
       _menuVisible: !prevState._menuVisible
-    }));
+    }))
   }
 
   handleMenuSelection = (event, menu) => {
@@ -64,38 +68,39 @@ class MainApp extends React.Component {
 
     return (
       <div className="App">
-        {
-          !this.screenMonitor.isSmallScreen() && <LeftSideMenu
+        {!this.screenMonitor.isSmallScreen() && (
+          <LeftSideMenu
             menus={this._staticMenus}
             menuVisible={_menuVisible}
             openOrClose={this.handleOpenOrClose}
             onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
           />
-        }
+        )}
 
-        <div className='mainAppContainer'>
+        <div className="mainAppContainer">
           <MainHeader
             menuVisible={_menuVisible}
             openOrClose={this.handleOpenOrClose}
             dropDownMenuRef={this.mainDropDownMenu}
             title={headerTitle}
           />
-          {
-            this.screenMonitor.isSmallScreen() && <TopDropDownMenu
+          {this.screenMonitor.isSmallScreen() && (
+            <TopDropDownMenu
               ref={this.mainDropDownMenu}
               menus={this._staticMenus}
               menuVisible={_menuVisible}
               openOrClose={this.handleOpenOrClose}
               onMenuSelect={(event, menu) => this.handleMenuSelection(event, menu)}
             />
-          }
+          )}
           {this.switchContent()}
-
         </div>
       </div>
     )
   }
 }
 
-export default connect(null, AllActions)(MainApp)
-
+export default connect(
+  null,
+  AllActions
+)(MainApp)

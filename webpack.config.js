@@ -3,7 +3,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 
 module.exports = {
-  entry: './frontend/src/index.js',
+  entry: ['webpack-hot-middleware/client?reload=true', './frontend/src/index.js'],
   mode: process.env.NODE_ENV,
   output: {
     path: '/',
@@ -15,6 +15,19 @@ module.exports = {
   },
   module: {
     rules: [
+      {
+        test: /\.(js|jsx)$/,
+        exclude: /node_modules/,
+        enforce: 'pre',
+        use: {
+          loader: 'eslint-loader',
+          options: {
+            'no-unused-vars': 1,
+            'react/destructuring-assignment': 1,
+            'prefer-destructuring': 1
+          }
+        }
+      },
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,

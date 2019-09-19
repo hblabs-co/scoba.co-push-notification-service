@@ -1,71 +1,73 @@
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 import React from 'react'
 import '../assets/styles/TopDropDownMenu.scss'
 
+const notificationLogo = require('../assets/img/notification.png')
+
 export default class TopDropDownMenu extends React.Component {
-    constructor(props) {
-        super(props)
-        this.logo = require(`../assets/img/notification.png`)
-        this.mainContainer = React.createRef();
+  constructor(props) {
+    super(props)
+    this.logo = notificationLogo
+    this.mainContainer = React.createRef()
+  }
+
+  componentDidUpdate(prevProps, prevState, snapshot) {
+    const { menuVisible: actualMenuVisible } = this.props
+    const { menuVisible: prevMenuVisible } = prevProps
+    if (actualMenuVisible !== prevMenuVisible) {
+      if (prevMenuVisible) {
+        this.makeMenuVisible()
+      } else {
+        this.makeMenuUnvisible()
+      }
     }
+  }
 
-    componentDidUpdate(prevProps, prevState, snapshot) {
+  makeMenuVisible = () => {
+    this.mainContainer.current.classList.add('menuOnAppear')
+    this.mainContainer.current.classList.remove('menuOnDisappear')
+  }
 
-        const { menuVisible: actualMenuVisible } = this.props
-        const { menuVisible: prevMenuVisible } = prevProps
-        if (actualMenuVisible != prevMenuVisible) {
-            if (prevMenuVisible) {
-                this.makeMenuVisible()
-            } else {
-                this.makeMenuUnvisible()
-            }
-        }
-    }
+  makeMenu = () => {
+    const { classList } = this.mainContainer.current
+    classList.add('menuOnDisappear')
+    classList.remove('menuOnAppear')
+  }
 
-    makeMenuVisible = () => {
-        this.mainContainer.current.classList.add('menuOnAppear')
-        this.mainContainer.current.classList.remove('menuOnDisappear')
-    }
+  makeMenuUnvisible = () => {
+    this.mainContainer.current.classList.add('menuOnDisappear')
+    this.mainContainer.current.classList.remove('menuOnAppear')
+  }
 
-    makeMenuUnvisible = () => {
-        this.mainContainer.current.classList.add('menuOnDisappear')
-        this.mainContainer.current.classList.remove('menuOnAppear')
-    }
+  handleclick = event => {
+    this.props.openOrClose(event)
+  }
 
-    handleclick = event => {
-        this.props.openOrClose(event)
-    }
+  onMenuClick = (event, menu) => {
+    this.props.openOrClose(event)
+    this.props.onMenuSelect(event, menu)
+  }
 
-    onMenuClick = (event, menu) => {
-        this.props.openOrClose(event)
-        this.props.onMenuSelect(event, menu)
-    }
+  renderMenus = () => {
+    return this.props.menus.map((menu, index) => {
+      return (
+        <div key={`menu_${index}`} className="dd-menu-container" onClick={event => this.onMenuClick(event, menu)}>
+          <img alt={`${menu.title}`} className="dd-menu-img" src={menu.icon} />
+          <h4 className="dd-menu-title">{menu.title}</h4>
+        </div>
+      )
+    })
+  }
 
-    renderMenus = () => {
-        return this.props.menus.map((menu, index) => {
-            return (
-                <div
-                    key={`menu_${index}`}
-                    className="dd-menu-container"
-                    onClick={(event) => this.onMenuClick(event, menu)}
-                >
-                    <img alt={`${menu.title}`} className="dd-menu-img" src={menu.icon} />
-                    <h4 className="dd-menu-title">{menu.title}</h4>
-                </div>
-            )
-        })
-    }
-
-    render() {
-        return (
-            <div className="mainContainerDropDown" ref={this.mainContainer}>
-                {this.renderMenus()}
-            </div>
-        )
-
-    }
+  render() {
+    return (
+      <div className="mainContainerDropDown" ref={this.mainContainer}>
+        {this.renderMenus()}
+      </div>
+    )
+  }
 }
-
-
 /*
 
     return (
@@ -77,7 +79,6 @@ export default class TopDropDownMenu extends React.Component {
                     </div>
                     {menuVisible && <label className="logo-label">{this.appName}</label>}
                 </div>
-
 
                 <div className="ls-menus-container">{this.renderMenus()}</div>
             </div>

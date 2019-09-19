@@ -1,0 +1,17 @@
+{
+    "parserOptions": {
+        "ecmaVersion": 2018,
+        "sourceType": "module"
+    },
+    "ecmaFeatures": {
+        "modules": true,
+        "arrowFunctions": true,
+        "classes": true
+    },
+    "env": {
+        "es6": true,
+        "node": true,
+        "mocha": true,
+        "browser": true
+    }
+}

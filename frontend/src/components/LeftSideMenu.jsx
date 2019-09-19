@@ -1,8 +1,11 @@
+/* eslint-disable react/button-has-type */
+/* eslint-disable jsx-a11y/label-has-associated-control */
+/* eslint-disable react/no-array-index-key */
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 import React from 'react'
 import '../assets/styles/LeftSideMenu.scss'
 //import { DpSearchField } from './index'
-import { ScreenDimensionMonitor } from '../helpers'
-
+const notificationLogo = require('../assets/img/notification.png')
 
 export default class LeftSideMenu extends React.Component {
   constructor(props) {
@@ -10,20 +13,17 @@ export default class LeftSideMenu extends React.Component {
     this._maxMenuWidth = '252px'
     this._minMenuWidth = '70px'
     this.appName = 'Servicio de Notificaciones Push'
-    this.logo = require(`../assets/img/notification.png`)
+    this.logo = notificationLogo
   }
 
-  componentDidMount() {
-  }
+  componentDidMount() {}
 
   getMenuWidth = () => {
     return this.props.menuVisible ? this._maxMenuWidth : this._minMenuWidth
   }
 
   getLogoDimensions = () => {
-    return this.props.menuVisible
-      ? { width: '80px', height: '80px' }
-      : { width: '40px', height: '40px' }
+    return this.props.menuVisible ? { width: '80px', height: '80px' } : { width: '40px', height: '40px' }
   }
 
   handleclick = event => {

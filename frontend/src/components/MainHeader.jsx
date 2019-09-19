@@ -2,18 +2,20 @@ import React from 'react'
 import '../assets/styles/MainHeader.scss'
 import { ScreenDimensionsMonitor } from '../helpers/index'
 
+const profilePictureIcon = require('../assets/img/profile_picture.png')
+const hamburgerMenuIcon = require('../assets/img/hamburger_menu_white.png')
+
 class MainHeader extends React.Component {
   constructor(props) {
     super(props)
     this.defaultTitle = 'Default Title'
-    this.profilePicture = require(`../assets/img/profile_picture.png`)
-    this.hamburgerMenu = require('../assets/img/hamburger_menu_white.png')
+    this.profilePicture = profilePictureIcon
+    this.hamburgerMenu = hamburgerMenuIcon
   }
 
-  componentDidUpdate() {
-  }
+  componentDidUpdate() {}
 
-  handleclick = () => {
+  handleclick = event => {
     this.props.openOrClose(event)
   }
 
@@ -21,12 +23,7 @@ class MainHeader extends React.Component {
     if (ScreenDimensionsMonitor.isSmallScreen()) {
       return (
         <div className="hambuger_menu_container">
-          <img
-            alt="menu"
-            src={this.hamburgerMenu}
-            onClick={this.handleclick}
-            className="hambuger_menu"
-          />
+          <img alt="menu" src={this.hamburgerMenu} onClick={this.handleclick} className="hambuger_menu" />
         </div>
       )
     }
