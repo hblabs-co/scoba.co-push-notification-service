@@ -55,9 +55,9 @@ class MainApp extends React.Component {
       case 'Dashboard':
         return <Dashboard />
       /*case 'Estadísticas':
-        return <Statistics />
+        return <Statistics />*/
       case 'Configuraciones':
-        return <Settings />*/
+        return <Settings />
       default:
         return <Dashboard />
     }

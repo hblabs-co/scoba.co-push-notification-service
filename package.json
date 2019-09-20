@@ -11,7 +11,9 @@
     "backend-start": "NODE_ENV=production nodemon --exec babel-node backend/app.js",
     "frontend-build": "webpack --mode production",
     "server-inspect": "DEBUG=express:*,app:* nodemon --inspect app.js",
-    "lint": "standard"
+    "lint": "standard",
+    "docker-dev-build" : "docker build -t pns .",
+    "docker-dev-start" : "docker rm pns; docker run -p 3000:3000 -v $(pwd):/usr/src/push-notification-service --name pns pns"
   },
   "keywords": [
     "nodejs",
