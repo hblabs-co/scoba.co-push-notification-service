@@ -1,5 +1,6 @@
-version: "3.7"
+# Development docker-compos.yml 
 
+version: "3.7"
 services: 
   pns:
     build: 
@@ -11,6 +12,9 @@ services:
       - db
     ports:
       - "3000:3000"
+    volumes:
+      - .:/usr/src/push-notification-service
+      - /usr/src/push-notification-service/node_modules
   
   db:
     image: mongo
