@@ -17,7 +17,7 @@ class Dashboard extends React.Component {
     return (
       <div className="mhome-container">
         <div className="helmer">{this.defaultTitle}</div>
-        <div className="helmer">Helmer Made this with ♥ and React JS :)</div>
+        <div className="helmer">Helmer Made this with ♥ and React JS</div>
         <button type="button" onClick={this.sendNotification}>
           Send Notification
         </button>

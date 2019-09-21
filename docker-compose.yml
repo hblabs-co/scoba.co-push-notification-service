@@ -1,0 +1,22 @@
+version: "3.7"
+
+services: 
+  pns:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: pns
+    container_name: pns
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+  
+  db:
+    image: mongo
+    container_name: mongodb
+  
+networks: 
+  default:
+    name: pns_network
+        
