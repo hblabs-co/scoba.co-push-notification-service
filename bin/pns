@@ -23,13 +23,13 @@ then
     case "$2" in 
     -d|--d|dev|development)
         if [ $# == 2 ]
-        then echo "corre en modo dev"
+        then docker-compose -f docker-compose.development.yaml up
         else echo "Just run 'pns run dev'"
         fi
         ;;
     -p|--p|prod|production)
         if [ $# == 2 ]
-        then echo "corre en modo prod"
+        then docker-compose -f docker-compose.production.yaml up
         else echo "Just run 'pns run prod'"
         fi
         ;;
