@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# idiomatic parameter and option handling in sh
+
+case "$1" in 
+    test|run);;
+    *)
+        if [ -z "$1" ]
+        then echo "You need to pass a an argument after pns" && exit
+        else echo "Wrong argument '$1' after pns. expected test or run" && exit
+        fi
+esac
+
+if [ "$1" == "test" ]
+then 
+    if [ $# == 1 ]
+    then echo "PNS Scripts installed successfully" && exit
+    else echo "Bad argument $2. You should run just 'pns test'" && exit
+    fi
+fi
+
+if [ "$1" == "run" ]
+then
+    case "$2" in 
+    -d|--d|dev|development)
+        if [ $# == 2 ]
+        then echo "corre en modo dev"
+        else echo "Just run 'pns run dev'"
+        fi
+        ;;
+    -p|--p|prod|production)
+        if [ $# == 2 ]
+        then echo "corre en modo prod"
+        else echo "Just run 'pns run prod'"
+        fi
+        ;;
+    *) echo "You need to pass a valid 2nd argument after 'pns run'. It should be prod or dev" && exit
+    esac
+fi
+
+exit 0

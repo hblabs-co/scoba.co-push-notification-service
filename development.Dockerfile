@@ -18,7 +18,7 @@ RUN npm install
 COPY [".", "/usr/src/push-notification-service"]
 
 # Rebuild node-sass after bind mount
-RUN npm rebuild node-sass
+# RUN npm rebuild node-sass
 
 # Expose container port
 EXPOSE 3000
