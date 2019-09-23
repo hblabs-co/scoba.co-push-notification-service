@@ -7,6 +7,7 @@
 5. Open the **.bash_profile** file with vim editor by executing `vim ~/.bash_profile`.
 7. Press **i** key in order to edit the file.
 6. Add folling exported vars in order to make the PNS scripts executables.
+
     ```
         export PATH=$PATH:~/bin
         export PATH=$PATH:/Users/your_user/any_path/any_path/push-notification-service/bin
