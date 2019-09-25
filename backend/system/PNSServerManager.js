@@ -60,6 +60,7 @@ class PNSServerManager extends PNSServerManagerHelper {
         port: PNSConfig.getAppSecurePort(),
         publicPath: webpackConfig.output.publicPath,
         historyApiFallback: true,
+        hot: true,
         stats: { colors: true }
       }
 

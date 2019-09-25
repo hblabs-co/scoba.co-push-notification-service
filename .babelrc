@@ -3,9 +3,16 @@
     "@babel/preset-env",
     "@babel/preset-react"
   ],
-  "plugins": [
-    "@babel/plugin-proposal-class-properties",
-    "@babel/plugin-transform-destructuring",
-    "transform-es2015-destructuring"
-  ]
+  "env": {
+    "development": {
+      "plugins": [
+        "transform-class-properties",
+        "react-hot-loader/babel",
+        "babel-plugin-transform-object-assign",
+        "@babel/plugin-transform-destructuring",
+        "transform-es2015-destructuring"
+      ]
+    }
+  }
+  
 }
