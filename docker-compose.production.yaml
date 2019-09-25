@@ -1,0 +1,32 @@
+# Development docker-compose.development.yml 
+
+version: "3.7"
+services: 
+  pns:
+    build: 
+      context: .
+      dockerfile: production.Dockerfile
+    image: pns
+    container_name: pns
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+      - "8081:8081"
+    volumes:
+      - .:/usr/src/push-notification-service
+      #Exclude node_modules on Bind Mount
+      - /usr/src/push-notification-service/node_modules
+    environment:
+      - LOCALHOST=$LOCALHOST
+  
+  db:
+    image: mongo
+    container_name: mongodb
+    ports:
+    - "27017:27017"
+  
+networks: 
+  default:
+    name: pns_network
+        

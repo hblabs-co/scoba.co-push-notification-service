@@ -1,6 +1,5 @@
 import { PNSServerManager, PNSServerHelper } from './system'
 import { PNSMainAPI } from './routers'
-
 //console.log(process.pid)
 
 class PNSServer extends PNSServerHelper {

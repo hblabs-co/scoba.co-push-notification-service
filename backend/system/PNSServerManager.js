@@ -1,6 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 /* eslint-disable global-require */
 import webpack from 'webpack'
+import helmet from 'helmet'
 import { PNSConfig, PNSLogger } from '../config'
 import { PNSSocketsManager, APNSManager } from '.'
 import PNSServerManagerHelper from './PNSServerManagerHelper'
@@ -72,15 +73,23 @@ class PNSServerManager extends PNSServerManagerHelper {
 
       //this.getApp().use(webpackDevMiddleware(compiler, serverConfig))
       this.getApp().use(webpackHotMiddleware(compiler))
-      this.getApp().get('/', (req, res) => {
-        res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
-      })
     } else {
+      //this.getApp().use(helmet())
+      //this.getApp().use(helmet.permittedCrossDomainPolicies())
+      this.getApp().disable('x-powered-by')
+      const publicPath = path.resolve(__dirname, '../public')
+      this.getApp().use(express.static(publicPath))
+
       PNSLogger.info(
         `\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mPRODUCTION MODE\x1b[0m`
       )
-      throw new Error('Production Mode for serving React App was not configurated. ')
+      //throw new Error('Production Mode for serving React App was not configurated. ')
     }
+
+    this.getApp().get('/', (req, res) => {
+      //res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
+      res.send(this.getIndexAsString())
+    })
   }
 
   getSocketsManager = () => this.socketsManager

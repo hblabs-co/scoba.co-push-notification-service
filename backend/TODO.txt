@@ -4,9 +4,16 @@
 https://medium.com/@Cuadraman/how-to-use-babel-for-production-5b95e7323c2f  
 nodemon is not for production and babel tampoco.
 
-2. integrar vendor https://platzi.com/clases/1643-ssr/22086-preparacion-de-webpack-babel-postcss-y-assets/
-https://platzi.com/clases/1643-ssr/22087-usando-plugins-y-vendor-file-en-webpack/
-
 3. agregar variables de SAAS a webpack https://platzi.com/clases/1643-ssr/22090-agregando-variables-de-sass-desde-webpack/
 
 4. otros del curso de Server Side Render con express de platzi
+
+5. Bind mounts on production ?? NGINX para prod y dev instancias en las misma maquina y con misma dominio
+
+6. cambiar de nombre a contenedores pns y db, redes e imagnes para prod o dev
+
+7. make sure prod container doesnot have inneccesary filess
+
+8. aumentar el script de prod pns run prod con la config aplicada hoy.
+
+9. identificar porque hr nose que de websockes esta malo 

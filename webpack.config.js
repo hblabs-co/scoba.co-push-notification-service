@@ -2,19 +2,26 @@ const webpack = require('webpack')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const autoprefixer = require('autoprefixer')
 const path = require('path')
+const TerserPlugin = require('terser-webpack-plugin')
+const CompressionPlugin = require('compression-webpack-plugin')
+const ManifestPlugin = require('webpack-manifest-plugin')
 
+const isProductionMode = process.env.NODE_ENV === 'production'
+console.log(isProductionMode ? path.join(process.cwd(), './backend/public') : '/')
 module.exports = {
+  devtool: isProductionMode ? 'hidden-source-map' : 'cheap-source-map',
   entry: ['webpack-hot-middleware/client?reload=true', './frontend/src/index.js'],
   mode: process.env.NODE_ENV,
   output: {
-    path: '/',
-    filename: 'assets/app.js',
+    path: isProductionMode ? path.join(process.cwd(), './backend/public') : '/',
+    filename: isProductionMode ? 'assets/app-[hash].js' : 'assets/app.js',
     publicPath: '/'
   },
   resolve: {
     extensions: ['.js', '.jsx']
   },
   optimization: {
+    minimizer: isProductionMode ? [new TerserPlugin()] : [],
     splitChunks: {
       chunks: 'async',
       name: true,
@@ -24,7 +31,7 @@ module.exports = {
           chunks: 'all',
           reuseExistingChunk: true,
           priority: 1,
-          filename: 'assets/vendor.js',
+          filename: isProductionMode ? 'assets/vendor-[hash].js' : 'assets/vendor.js',
           enforce: true,
           test(module, chunks) {
             const name = module.nameForCondition && module.nameForCondition()
@@ -89,7 +96,9 @@ module.exports = {
       }
     }),
     new MiniCssExtractPlugin({
-      filename: 'assets/app.css'
-    })
+      filename: isProductionMode ? 'assets/app-[hash].css' : 'assets/app.css'
+    }),
+    isProductionMode ? new CompressionPlugin({ test: /\.js$|\.css$/, filename: '[path].gz' }) : () => {},
+    isProductionMode ? new ManifestPlugin() : () => {}
   ]
 }

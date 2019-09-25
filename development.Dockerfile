@@ -21,9 +21,11 @@ COPY [".", "/usr/src/push-notification-service"]
 # RUN npm rebuild node-sass
 
 # Expose container port
-EXPOSE 3000
+# HTTPS Port
+EXPOSE 3000  
+# HTTP Port
 EXPOSE 8081
 
 # Execute App in Development Mode
-CMD [ "npm", "run", "backend-dev" ]
+CMD [ "npm", "run", "start:dev" ]
 
