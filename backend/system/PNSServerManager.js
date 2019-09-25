@@ -6,6 +6,7 @@ import { PNSSocketsManager, APNSManager } from '.'
 import PNSServerManagerHelper from './PNSServerManagerHelper'
 import * as Middlewares from '../utils'
 
+const http = require('http')
 const express = require('express')
 const path = require('path')
 
@@ -55,8 +56,8 @@ class PNSServerManager extends PNSServerManagerHelper {
       const webpackHotMiddleware = require('webpack-hot-middleware')
       const compiler = webpack(webpackConfig)
       const serverConfig = {
-        contentBase: `https://localhost${PNSConfig.getAppPort()}`,
-        port: PNSConfig.getAppPort(),
+        contentBase: `https://localhost${PNSConfig.getAppSecurePort()}`,
+        port: PNSConfig.getAppSecurePort(),
         publicPath: webpackConfig.output.publicPath,
         historyApiFallback: true,
         stats: { colors: true }
@@ -92,11 +93,11 @@ class PNSServerManager extends PNSServerManagerHelper {
 
   start = () => {
     PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Starting HTTPS App Server`)
-    this.getServer().listen(PNSConfig.getAppPort(), () => {
+    this.getServer().listen(PNSConfig.getAppSecurePort(), () => {
       PNSLogger.info(
         `\x1b[35m[${
           this.constructor.name
-        }]\x1b[0m Server was successfully started and is\x1b[1m listenning on port ${PNSConfig.getAppPort()}\x1b[0m`
+        }]\x1b[0m Server was successfully started and is\x1b[1m listenning on secure port ${PNSConfig.getAppSecurePort()}\x1b[0m`
       )
 
       // Conect APNS Manager
@@ -135,6 +136,20 @@ class PNSServerManager extends PNSServerManagerHelper {
       PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Configuring app cors policies`)
       this.getApp().use(PNSConfig.getCors())
     }
+  }
+
+  enableRedirectFromHTTPServer = () => {
+    http
+      .createServer((req, res) => {
+        const url = `${this.getHost(req.headers['host'])}${req.url}`
+        const insecureURL = PNSConfig.isProductionMode() ? `http://${url}` : `http://${req.headers['host']}${req.url}`
+        PNSLogger.info(
+          `\x1b[35m[${this.constructor.name}]\x1b[0m Redirecting insecure request from ${insecureURL} to https://${url}`
+        )
+        res.writeHead(301, { Location: `https://${url}` })
+        res.end()
+      })
+      .listen(PNSConfig.getAppPort())
   }
 }
 

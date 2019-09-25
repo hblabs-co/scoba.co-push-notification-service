@@ -22,6 +22,7 @@ COPY [".", "/usr/src/push-notification-service"]
 
 # Expose container port
 EXPOSE 3000
+EXPOSE 8081
 
 # Execute App in Development Mode
 CMD [ "npm", "run", "backend-dev" ]

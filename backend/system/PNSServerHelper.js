@@ -26,7 +26,7 @@ export default class PNSServerHelper {
     return app
   }
 
-  createServer = () => {
+  createHTTPSServer = () => {
     PNSLogger.info(`\x1b[35m[${this.constructor.name}]\x1b[0m Creating the HTTPS server`)
     return https.createServer(PNSConfig.getHttpsOptions(), PNSServerManager.getApp())
   }

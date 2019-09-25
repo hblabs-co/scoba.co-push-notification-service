@@ -23,7 +23,7 @@ then
     case "$2" in 
     -d|--d|dev|development)
         if [ $# == 2 ]
-        then docker-compose -f docker-compose.development.yaml up
+        then export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2) && docker-compose -f docker-compose.development.yaml up --build
         else echo "Just run 'pns run dev'"
         fi
         ;;
