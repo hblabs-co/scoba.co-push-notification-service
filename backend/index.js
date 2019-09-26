@@ -1,4 +1,7 @@
-require('babel-polyfill')
+/* eslint-disable global-require */
+if (!global._babelPolyfill) {
+  require('babel-polyfill')
+}
 
 require('@babel/register')({
   ignore: [/(node_modules)/],

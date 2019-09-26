@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+backend/public
+logs
+
+.DS_Store
+.eslintrc_old_19_09.json
+.git
+.gitignore
+.dockerignore
+production.Dockerfile.dockerignore
+README.md
+development.Dockerfile
+docker-compose.development.yaml

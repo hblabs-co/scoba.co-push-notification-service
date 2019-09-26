@@ -23,13 +23,31 @@ then
     case "$2" in 
     -d|--d|dev|development)
         if [ $# == 2 ]
-        then export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2) && docker-compose -f docker-compose.development.yaml up --build
+        then 
+            if [ $(docker inspect -f '{{.State.Running}}' pns_prod) ] && [ "$(docker ps -a | grep pns_prod)" ] # test if pns_prod container is running
+            then 
+                echo "Stopping pns_prod" && docker stop pns_prod
+            fi
+            export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2) && docker-compose -f docker-compose.development.yaml up --build
         else echo "Just run 'pns run dev'"
         fi
         ;;
     -p|--p|prod|production)
         if [ $# == 2 ]
-        then docker-compose -f docker-compose.production.yaml up
+        then
+
+            if [ "$(docker ps -a | grep pns_dev)" ] && [ $(docker inspect -f '{{.State.Running}}' pns_dev) ] # test if pns_dev container is running
+            then echo "Stopping pns_dev" && docker stop pns_dev
+            fi 
+
+            if [ ! -z $(docker images -q pns_prod) ] #test if pns_prod image exist
+            then # pns_prod image exist
+                if [ "$(docker ps -a | grep pns_prod)" ] #test if pns_prod container exist
+                then echo "Starting pns_prod container from image pns_prod" && docker start pns_prod #pns_prod container exist
+                else echo "Building and starting pns_prod container" && docker run -p 3000:3000 -p 8081:8081 --name pns_prod pns_prod #pns_prod container doesnt exist
+                fi
+            else echo "Building pns_prod image" && docker build -t pns_prod -f production.Dockerfile . && pns run prod # pns_prod image doesnt exist
+            fi
         else echo "Just run 'pns run prod'"
         fi
         ;;
@@ -38,3 +56,4 @@ then
 fi
 
 exit 0
+#then export BB=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2) && echo $BB && docker build -t pns_prod -f production.Dockerfile . && docker run -p 3000:3000 -p 8081:8081 --name pns_prod pns_prod

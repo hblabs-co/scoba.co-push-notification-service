@@ -1,4 +1,9 @@
-# Development docker-compose.development.yml 
+# Development docker-compose.production.yml 
+#
+##
+#####
+#####
+##### NOTE: this file doesnt work. for more see documentation
 
 version: "3.7"
 services: 
@@ -6,8 +11,8 @@ services:
     build: 
       context: .
       dockerfile: production.Dockerfile
-    image: pns
-    container_name: pns
+    image: pns_prod
+    container_name: pns_prod
     depends_on:
       - db
     ports:
@@ -16,7 +21,19 @@ services:
     volumes:
       - .:/usr/src/push-notification-service
       #Exclude node_modules on Bind Mount
+      - /usr/src/push-notification-service/backend/public
       - /usr/src/push-notification-service/node_modules
+      - /usr/src/push-notification-service/logs
+      - /usr/src/push-notification-service/npm-debug.log
+      - /usr/src/push-notification-service/.DS_Store
+      - /usr/src/push-notification-service/.eslintrc_old_19_09.json
+      - /usr/src/push-notification-service/.git
+      - /usr/src/push-notification-service/.gitignore
+      - /usr/src/push-notification-service/.dockerignore
+      - /usr/src/push-notification-service/production.Dockerfile.dockerignore
+      - /usr/src/push-notification-service/README.md
+      - /usr/src/push-notification-service/development.Dockerfile
+      - /usr/src/push-notification-service/docker-compose.development.yaml
     environment:
       - LOCALHOST=$LOCALHOST
   

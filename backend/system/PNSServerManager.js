@@ -74,8 +74,8 @@ class PNSServerManager extends PNSServerManagerHelper {
       //this.getApp().use(webpackDevMiddleware(compiler, serverConfig))
       this.getApp().use(webpackHotMiddleware(compiler))
     } else {
-      //this.getApp().use(helmet())
-      //this.getApp().use(helmet.permittedCrossDomainPolicies())
+      this.getApp().use(helmet())
+      this.getApp().use(helmet.permittedCrossDomainPolicies())
       this.getApp().disable('x-powered-by')
       const publicPath = path.resolve(__dirname, '../public')
       this.getApp().use(express.static(publicPath))

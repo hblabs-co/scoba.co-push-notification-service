@@ -1,30 +1,34 @@
 FROM node:11
 
+ENV AA=$BB
+
 # Create app directory
 WORKDIR /usr/src/push-notification-service
-
+RUN echo $AA
 # Copy package.json and package-lock.json 
 # for Installing dependencies
 COPY ["package.json", "package-lock.json", "/usr/src/push-notification-service/"]
 
 RUN npm cache clean --force
-RUN npm install
 # If you are building your code for production
-# RUN npm ci --only=production
+RUN npm ci
+RUN npm install 
 
-# Copy app documents // Bind mount. This copy
-# all docs on Path "./" to container "/usr/src/push-notification-service"
-# this also allows a mirror efect and then hot code reload can be use
-COPY [".", "/usr/src/push-notification-service"]
 
-# Rebuild node-sass after bind mount
-# RUN npm rebuild node-sass
+# Copy app documents to container
+COPY ["webpack.config.js", "postcss.config.js", ".babelrc", ".prettierrc.json", ".eslintrc.json", "/usr/src/push-notification-service/"]
+COPY ["./frontend", "/usr/src/push-notification-service/frontend"]
+COPY ["./backend", "/usr/src/push-notification-service/backend"]
+COPY ["./bin", "/usr/src/push-notification-service/bin"]
 
 # Expose container port
 # HTTPS Port
 EXPOSE 3000  
 # HTTP Port
 EXPOSE 8081
+
+# List copied files
+#RUN ls -1 -a
 
 # build project for serving static files from bundled react app 
 RUN npm run build
