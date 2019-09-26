@@ -10,10 +10,10 @@ nodemon is not for production and babel tampoco.
 
 5. Bind mounts on production ?? NGINX para prod y dev instancias en las misma maquina y con misma dominio
 
-6. cambiar de nombre a contenedores pns y db, redes e imagnes para prod o dev
-
-7. make sure prod container doesnot have inneccesary filess
-
 8. aumentar el script de prod pns run prod con la config aplicada hoy.
 
 9. identificar porque hr nose que de websockes esta malo 
+
+10 verificar si cuando inicio el container pns_prod el container pns_dev se para. error en el scrip al parecer 
+
+11. diferencias entre status Exited y running o stop 
