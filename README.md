@@ -1,14 +1,4 @@
-# Development MODE
-
-In Dev mode you can access to the app through following links:
-1. Secure Connection >> https://localhost:3000
-2. Secure Connection >> https://YOUR_MACHINE_LOCAL_IP_HERE:3000 for remote access from other PCs on the same network.
-3. HTTP Connection >> http://localhost:8081
-4. HTTP Connection >> http://YOUR_MACHINE_LOCAL_IP_HERE:8081 for remote access from other PCs on the same network.
-
-HTTP connections are automatically redirected to HTTPS secure connections on port `3000`. If you have installed a HTTPS Certificate for a custom domain, you should accept the warning messages of insecure connections displayed on the browser. 
-
-# Make PNS scripts executable
+# Making PNS scripts executable
 
 1. Clone, copy or download the project folder **push-notification-service** in your desired path on your local machine.
 2. Execute `cd bin` to go to **push-notification-service/bin** - where the bin folder is located.
@@ -26,3 +16,20 @@ HTTP connections are automatically redirected to HTTPS secure connections on por
 8. After adding the lines press **ESC** key and then **:wq**  in order to save the file. 
 9. Execute `source ~/.bash_profile` for applying the **.bash_profile** file edited configs.
 10. Run `pns test` for testing if all works correctly. As output should comes **PNS Scripts installed successfully**. If it doesnt work, try to open a new terminal window and run `pns test` again.
+
+# PNS Scripts
+
+1. `pns test` test if the pns scripts were installed. as output should appear **PNS Scripts installed successfully**.
+2. `pns run dev` starts a docker container in development mode. It also creates the dev container if it wasn´t created before. If the production container is running on same machine, this command stops the production container in order to make sure that just the dev container make use of ports `3000` and `8081`.
+3. `pns run prod`
+
+
+# Development MODE
+
+In Dev mode you can access to the app through following links:
+1. Secure Connection >> https://localhost:3000
+2. Secure Connection >> https://YOUR_MACHINE_LOCAL_IP_HERE:3000 for remote access from other PCs on the same network.
+3. HTTP Connection >> http://localhost:8081
+4. HTTP Connection >> http://YOUR_MACHINE_LOCAL_IP_HERE:8081 for remote access from other PCs on the same network.
+
+HTTP connections are automatically redirected to HTTPS secure connections on port `3000`. If you have installed a HTTPS Certificate for a custom domain, you should accept the warning messages of insecure connections displayed on theq browser. 
