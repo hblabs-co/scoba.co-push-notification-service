@@ -4,7 +4,7 @@ In Dev mode you can access to the app through following links:
 1. Secure Connection >> https://localhost:3000
 2. Secure Connection >> https://YOUR_MACHINE_LOCAL_IP_HERE:3000 for remote access from other PCs on the same network.
 3. HTTP Connection >> [localhost:8081](localhost:8081)
-4. HTTP Connection >> [localhost:8081](YOUR_MACHINE_LOCAL_IP_HERE:8081)
+4. HTTP Connection >> [YOUR_MACHINE_LOCAL_IP_HERE:8081](YOUR_MACHINE_LOCAL_IP_HERE:8081)
 
 HTTP Connections are automatically redirected to HTTPS secure connections on port 3000. If you have installed a HTTPS Certificate for a domain, you should accept the warning messages of insecure connections displayed from your browser. 
 
