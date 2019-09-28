@@ -73,6 +73,9 @@ class PNSServerManager extends PNSServerManagerHelper {
 
       //this.getApp().use(webpackDevMiddleware(compiler, serverConfig))
       this.getApp().use(webpackHotMiddleware(compiler))
+      this.getApp().get('/', (req, res) => {
+        res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
+      })
     } else {
       this.getApp().use(helmet())
       this.getApp().use(helmet.permittedCrossDomainPolicies())
@@ -84,12 +87,10 @@ class PNSServerManager extends PNSServerManagerHelper {
         `\x1b[35m[${this.constructor.name}]\x1b[0m React App will be served  in \x1b[34mPRODUCTION MODE\x1b[0m`
       )
       //throw new Error('Production Mode for serving React App was not configurated. ')
+      this.getApp().get('/', (req, res) => {
+        res.send(this.getIndexAsString())
+      })
     }
-
-    this.getApp().get('/', (req, res) => {
-      //res.sendFile(path.resolve(__dirname, '../../frontend/public/express_index.html'))
-      res.send(this.getIndexAsString())
-    })
   }
 
   getSocketsManager = () => this.socketsManager

@@ -17,3 +17,7 @@ nodemon is not for production and babel tampoco.
 10 verificar si cuando inicio el container pns_prod el container pns_dev se para. error en el scrip al parecer 
 
 11. diferencias entre status Exited y running o stop 
+
+12 documentar script 
+prune none images from docker
+docker rmi $(docker images -f "dangling=true" -q)
