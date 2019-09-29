@@ -24,11 +24,14 @@ then
     -d|--d|dev|development)
         if [ $# == 2 ]
         then 
-            if [ $(docker inspect -f '{{.State.Running}}' pns_prod) ] && [ "$(docker ps -a | grep pns_prod)" ] # test if pns_prod container is running
+            if [ "$(docker ps -a | grep pns_prod)" ] && [ $(docker inspect -f '{{.State.Running}}' pns_prod) ] # test if pns_prod container is running
             then 
                 echo "Stopping pns_prod" && docker stop pns_prod
             fi
-            export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2) && docker-compose -f docker-compose.development.yaml up --build
+            export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2);
+            docker-compose -f docker-compose.development.yaml up --build --no-start; # Build without start pns_dev
+            docker rmi $(docker images -f "dangling=true" -q) && docker-compose -f docker-compose.development.yaml up; #remove none images and start pns_dev
+
         else echo "Just run 'pns run dev'"
         fi
         ;;
@@ -43,7 +46,7 @@ then
             if [ ! -z $(docker images -q pns_prod) ] #test if pns_prod image exist
             then # pns_prod image exist
                 if [ "$(docker ps -a | grep pns_prod)" ] #test if pns_prod container exist
-                then echo "Starting pns_prod container from image pns_prod" && docker start pns_prod #pns_prod container exist
+                then echo "Starting pns_prod container from image pns_prod" && docker start -a pns_prod #pns_prod container exist
                 else echo "Building and starting pns_prod container" && docker run -p 3000:3000 -p 8081:8081 --name pns_prod pns_prod #pns_prod container doesnt exist
                 fi
             else echo "Building pns_prod image" && docker build -t pns_prod -f production.Dockerfile . && pns run prod # pns_prod image doesnt exist

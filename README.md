@@ -20,8 +20,8 @@
 # PNS Scripts
 
 1. `pns test` test if the pns scripts were installed. as output should appear **PNS Scripts installed successfully**.
-2. `pns run dev` starts a docker container in development mode. It also creates the dev container if it wasn´t created before. If the production container is running on same machine, this command stops the production container in order to make sure that just the dev container make use of ports `3000` and `8081`.
-3. `pns run prod`
+2. `pns run dev` starts a docker container in **development mode**. It also creates the dev container, from a builded pns_dev image, if it wasn´t created before. If the production container is running on same machine, this command stops the production container in order to make sure that just the dev container make use of ports `3000` and `8081`.
+3. `pns run prod` starts a docker container in **production mode**. It also creates the prod container, from a builded pns_prod image, if it wasn´t created before. If the development container is running on same machine, this command stops the development container in order to make sure that just the prod container make use of ports `3000` and `8081`.
 
 
 # Development MODE
