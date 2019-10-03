@@ -6,6 +6,7 @@ import { PNSConfig, PNSLogger } from '../config'
 import { PNSSocketsManager, APNSManager } from '.'
 import PNSServerManagerHelper from './PNSServerManagerHelper'
 import * as Middlewares from '../utils'
+import { PNSDBService } from '../services'
 
 const http = require('http')
 const express = require('express')
@@ -19,6 +20,7 @@ class PNSServerManager extends PNSServerManagerHelper {
     this.socketsManager = null
     this.routers = []
     this.apnsManager = null
+    this.dbService = new PNSDBService()
   }
 
   getApp = () => this.app
@@ -162,6 +164,12 @@ class PNSServerManager extends PNSServerManagerHelper {
       })
       .listen(PNSConfig.getAppPort())
   }
+
+  connectDataBase = () => {
+    this.dbService.connect()
+  }
+
+  getDB = () => this.dbService
 }
 
 export default new PNSServerManager()

@@ -13,6 +13,7 @@ class PNSServer extends PNSServerHelper {
     PNSServerManager.serveReactApp()
     PNSServerManager.configSockets()
     PNSServerManager.configMiddlewares()
+    PNSServerManager.connectDataBase()
     PNSServerManager.start()
   }
 }

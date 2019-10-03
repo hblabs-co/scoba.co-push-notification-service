@@ -53,6 +53,16 @@ export default class PNSMainAPI {
         next(err)
       }
     })
+
+    this.router.post('/test_database', async (req, res, next) => {
+      try {
+        PNSServerManager.getDB()
+          .testSaveData()
+          .then(() => res.status(200).json({ message: 'Data was successfully saved' }))
+      } catch (err) {
+        next(err)
+      }
+    })
   }
 
   ensureApp = expressApp => {

@@ -30,7 +30,12 @@ then
             fi
             export LOCALHOST=$(ifconfig | grep inet | grep broadcast | cut -d' ' -f 2);
             docker-compose -f docker-compose.development.yaml up --build --no-start; # Build without start pns_dev
-            docker rmi $(docker images -f "dangling=true" -q) && docker-compose -f docker-compose.development.yaml up; #remove none images and start pns_dev
+            
+            if [ $(docker images -f "dangling=true" -q) ]
+            then echo "Deleting none Images" && docker rmi $(docker images -f "dangling=true" -q) #remove none images
+            fi
+            
+            docker-compose -f docker-compose.development.yaml up;  # start pns_dev
 
         else echo "Just run 'pns run dev'"
         fi

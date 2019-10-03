@@ -19,10 +19,19 @@ services:
       - /usr/src/push-notification-service/node_modules
     environment:
       - LOCALHOST=$LOCALHOST
+    links:
+      - db
   
   db:
     image: mongo
     container_name: mongodb
+    restart: always
+    volumes:
+      - ./backend/services/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: pnsdb
     ports:
     - "27017:27017"
   
