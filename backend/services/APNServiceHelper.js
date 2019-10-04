@@ -1,4 +1,5 @@
 import { PNSLogger } from '../config'
+import { PNSServerManager } from '../system'
 
 const cron = require('node-cron')
 const jwt = require('jsonwebtoken')
@@ -33,6 +34,9 @@ export default class APNServiceHelper {
     PNSLogger.info(
       `\x1b[35m[${this.constructor.name}]\x1b[0m Apple developer programm Team was set. Team ID -> \x1b[35m${teamID}\x1b[0m`
     )
+    PNSServerManager.getSocketsManager()
+      .getSocketsHandler()
+      .emit('NEW_APPLE_TEAM_ID', { teamID: this._appleTeamID })
   }
 
   getAppleTeamID = () => this._appleTeamID
@@ -53,6 +57,9 @@ export default class APNServiceHelper {
     PNSLogger.info(
       `\x1b[35m[${this.constructor.name}]\x1b[0m APNS public key was set. Public key -> \x1b[35m${key}\x1b[0m`
     )
+    PNSServerManager.getSocketsManager()
+      .getSocketsHandler()
+      .emit('NEW_APPLE_PUBLIC_KEY', { publicKey: this._applePublicKey })
   }
 
   getApplePublicKey = () => this._applePublicKey
@@ -90,6 +97,9 @@ export default class APNServiceHelper {
     this._actualAppleAPNSToken = `bearer ${this.createJSONWebToken()}`
     const message = `\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`
     PNSLogger.info(message)
+    PNSServerManager.getSocketsManager()
+      .getSocketsHandler()
+      .emit('NEW_APNS_TOKEN', { apnsToken: this._actualAppleAPNSToken })
   }
 
   generateAPNSToken = () => {

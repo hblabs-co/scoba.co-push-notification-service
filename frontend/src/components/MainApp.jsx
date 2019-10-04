@@ -29,7 +29,7 @@ class MainApp extends React.Component {
   }
 
   componentDidMount() {
-    this.setState({ headerTitle: this._staticMenus[0].title })
+    this.setState({ headerTitle: this._staticMenus[2].title }) // first settings
     this.props.listenServer()
   }
 

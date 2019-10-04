@@ -1,5 +1,6 @@
 import React from 'react'
-import '../assets/styles/Dashboard.scss'
+import IOSSettings from './iOSSettings'
+import '../../assets/styles/Dashboard.scss'
 
 export default class Settings extends React.Component {
   constructor(props) {
@@ -9,14 +10,13 @@ export default class Settings extends React.Component {
 
   /*
     TODO
-    1. public key
-    2. Team ID
+    1. edit apple team ID, public key and private Key
     3. App Bundle ID
     4. tipo de app android IOS?? posible soporte para browsers
-    5. private KEy upload
     6. Connectar con base de datos. MongoDB
     8. Definir si es una nueva instancia o si hay datos guardados en MongoDB
     9. Ver si hay un token en la base de datos y cuando fue la ultima vez
+    10. hacer un toogle para android
 
   */
 
@@ -25,6 +25,7 @@ export default class Settings extends React.Component {
       <div className="mhome-container">
         <div className="helmer">{this.defaultTitle}</div>
         <div className="helmer">Helmer Made this with ♥ and React JS</div>
+        <IOSSettings />
       </div>
     )
   }

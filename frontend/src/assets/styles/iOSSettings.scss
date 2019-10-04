@@ -1,0 +1,48 @@
+.settings_view_container {
+    width: 95%;
+    height: 95%;
+    //background-color: aquamarine
+}
+
+.config_label {
+    width: 15%;
+    margin-left: 30px;
+    display: flex;
+}
+
+.ios_settings_container {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    margin-top: 20px;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom-width: medium;
+    border-bottom: inset;
+}
+
+.config_label_token {
+    display: flex;
+    height: 30px;  
+    width: 50%;
+    margin-left: 30px;
+    position: relative;
+    align-items: center;
+}
+
+.config_text {
+    color: rgb(153, 150, 146);
+    margin: 0px;
+}
+
+.token_text {
+    display: flex;
+    margin: 0px;
+    color: rgb(153, 150, 146);
+    position: fixed;
+    width: 50%;
+    overflow-x: scroll;
+    white-space: nowrap;
+    font-size: 10px;
+    align-items: center;
+}

@@ -11,11 +11,18 @@ export const listenServer = () => dispatch => {
     })
     socket.on('connect', () => {
       console.log(`client socket connection established connectionID = ${socket.id}`)
-      //dispatch()
-    })
-
-    socket.on('NEW_DUMMY_DATA', data => {
-      console.log(data)
+      socket.on('NEW_APPLE_TEAM_ID', ({ teamID }) => {
+        dispatch({ type: 'NEW_APPLE_TEAM_ID', payload: teamID })
+      })
+      socket.on('NEW_APPLE_PUBLIC_KEY', ({ publicKey }) => {
+        dispatch({ type: 'NEW_APPLE_PUBLIC_KEY', payload: publicKey })
+      })
+      socket.on('NEW_APNS_TOKEN', ({ apnsToken }) => {
+        dispatch({ type: 'NEW_APNS_TOKEN', payload: apnsToken })
+      })
+      socket.on('NEW_IOS_CONFIG_DATA', data => {
+        dispatch({ type: 'NEW_IOS_CONFIG_DATA', payload: data })
+      })
     })
   }
 }

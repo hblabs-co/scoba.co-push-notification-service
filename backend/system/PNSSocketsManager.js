@@ -10,6 +10,13 @@ export default class PNSSocketsManager {
       PNSLogger.info(
         `\x1b[35m[${this.constructor.name}]\x1b[0m New socket connection established - socket ID >> \x1b[35m${socket.id}\x1b[0m`
       )
+
+      const apnsService = PNSServerManager.getAPNSManager().getAPNService()
+      const teamID = apnsService.getAppleTeamID()
+      const publicKey = apnsService.getApplePublicKey()
+      const apnsToken = apnsService.getActualAppleAPNSToken()
+      socket.emit('NEW_IOS_CONFIG_DATA', { teamID, publicKey, apnsToken })
+
       socket.on('disconnect', () => {
         PNSLogger.info(
           `\x1b[35m[${this.constructor.name}]\x1b[0m Socket disconnected - socket ID >> \x1b[35m${socket.id}\x1b[0m`
