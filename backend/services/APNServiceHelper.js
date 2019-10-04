@@ -16,9 +16,17 @@ export default class APNServiceHelper {
     this._appleDevelopmentServer = 'https://api.sandbox.push.apple.com:443'
 
     this.appleAPNSClient = null
+
+    this._startedAt = null
+    this._canGenerateMoreTokens = false
+    this._alreadySkipped = false
   }
 
   getActualAppleAPNSToken = () => this._actualAppleAPNSToken
+
+  setActualAppleAPNSToken = token => {
+    this._actualAppleAPNSToken = token
+  }
 
   setAppleTeamID = teamID => {
     this._appleTeamID = teamID
@@ -78,24 +86,41 @@ export default class APNServiceHelper {
     return token
   }
 
-  initTokenGenerationTask = () => {
+  generateRawAPNSToken = () => {
     this._actualAppleAPNSToken = `bearer ${this.createJSONWebToken()}`
-    PNSLogger.info(
-      `\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`
-    )
-    this._appleTokenGenerationTask = cron.schedule(
-      '30 * * * *',
-      () => {
-        this._actualAppleAPNSToken = `bearer ${this.createJSONWebToken()}`
-        PNSLogger.info(
-          `\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`
-        )
-      },
-      { scheduled: false }
-    )
+    const message = `\x1b[35m[${this.constructor.name}]\x1b[0m APNS new token was generated and assigned -> \x1b[35m${this._actualAppleAPNSToken}\x1b[0m`
+    PNSLogger.info(message)
+  }
+
+  generateAPNSToken = () => {
+    if (!this._actualAppleAPNSToken) {
+      // first time token generation
+      return this.generateRawAPNSToken()
+    }
+
+    if (!this._canGenerateMoreTokens) {
+      const actual = new Date()
+      // antes de XX:30
+      if (actual.getMinutes() - this._startedAt.getMinutes() < 0 && this._alreadySkipped) {
+        this._canGenerateMoreTokens = true
+      } else {
+        this._alreadySkipped = true
+        const message = `\x1b[35m[${this.constructor.name}]\x1b[0m Token generation skipped. Last token was generated recently`
+        PNSLogger.info(message)
+      }
+    }
+
+    if (this._canGenerateMoreTokens) {
+      this.generateRawAPNSToken()
+    }
+  }
+
+  initTokenGenerationTask = () => {
+    this._startedAt = new Date()
+    this.generateAPNSToken()
+    this._appleTokenGenerationTask = cron.schedule('*/30 * * * *', this.generateAPNSToken, { scheduled: false })
     this._appleTokenGenerationTask.start()
-    PNSLogger.info(
-      `\x1b[35m[${this.constructor.name}]\x1b[0m APNS token generation task was successfully started. New Token will be generated every 30 mins`
-    )
+    const message = `\x1b[35m[${this.constructor.name}]\x1b[0m APNS token generation task was successfully started. New Token will be generated every 30 mins`
+    PNSLogger.info(message)
   }
 }
