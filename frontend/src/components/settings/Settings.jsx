@@ -1,5 +1,6 @@
 import React from 'react'
 import IOSSettings from './iOSSettings'
+import AnimatedTabs from '../AnimatedTabs'
 import '../../assets/styles/Dashboard.scss'
 
 export default class Settings extends React.Component {
@@ -25,6 +26,7 @@ export default class Settings extends React.Component {
       <div className="mhome-container">
         <div className="helmer">{this.defaultTitle}</div>
         <div className="helmer">Helmer Made this with ♥ and React JS</div>
+        <AnimatedTabs />
         <IOSSettings />
       </div>
     )

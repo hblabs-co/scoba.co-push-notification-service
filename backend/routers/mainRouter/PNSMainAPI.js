@@ -63,6 +63,30 @@ export default class PNSMainAPI {
         next(err)
       }
     })
+
+    this.router.post('/change_apple_team/', async (req, res, next) => {
+      try {
+        const { id } = req.query
+        PNSServerManager.getAPNSManager()
+          .getAPNService()
+          .setAppleTeamID(id)
+        res.status(200).json({ message: `Apple Team ID was successfully changed. New one >> ${id}` })
+      } catch (err) {
+        next(err)
+      }
+    })
+
+    this.router.post('/change_public_key/', async (req, res, next) => {
+      try {
+        const { key } = req.query
+        PNSServerManager.getAPNSManager()
+          .getAPNService()
+          .setApplePublicKey(key)
+        res.status(200).json({ message: `Apple Public Key was successfully changed. New one >> ${key}` })
+      } catch (err) {
+        next(err)
+      }
+    })
   }
 
   ensureApp = expressApp => {
