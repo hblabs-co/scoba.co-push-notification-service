@@ -1,6 +1,6 @@
 import React from 'react'
 import IOSSettings from './iOSSettings'
-import AnimatedTabs from '../AnimatedTabs'
+import AnimatedTabs from '../base/AnimatedTabs'
 import '../../assets/styles/Dashboard.scss'
 
 export default class Settings extends React.Component {
@@ -18,7 +18,6 @@ export default class Settings extends React.Component {
     8. Definir si es una nueva instancia o si hay datos guardados en MongoDB
     9. Ver si hay un token en la base de datos y cuando fue la ultima vez
     10. hacer un toogle para android
-
   */
 
   render() {

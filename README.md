@@ -32,4 +32,8 @@ In Dev mode you can access to the app through following links:
 3. HTTP Connection >> http://localhost:8081
 4. HTTP Connection >> http://YOUR_MACHINE_LOCAL_IP_HERE:8081 for remote access from other PCs on the same network.
 
-HTTP connections are automatically redirected to HTTPS secure connections on port `3000`. If you have installed a HTTPS Certificate for a custom domain, you should accept the warning messages of insecure connections displayed on theq browser. 
+HTTP connections are automatically redirected to HTTPS secure connections on port `3000`. If you have installed a HTTPS Certificate for a custom domain, you should accept the warning messages of insecure connections displayed on theq browser.
+
+# DOCS
+
+1. [React Skylight Modal](http://marcio.github.io/react-skylight/)

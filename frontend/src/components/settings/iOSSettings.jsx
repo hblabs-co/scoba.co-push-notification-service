@@ -2,6 +2,7 @@
 import React from 'react'
 import '../../assets/styles/iOSSettings.scss'
 import { connect } from 'react-redux'
+import { AnimatedModal } from '../base'
 
 const editSettingsImg = require('../../assets/img/edit.png')
 const uploadSettingsImg = require('../../assets/img/upload.png')
@@ -13,14 +14,16 @@ class iOSSettings extends React.Component {
   }
 
   componentDidMount() {
-    console.log(this.props)
+    //console.log(this.props)
   }
 
   componentDidUpdate(prevProps, prevState, snapshot) {
-    console.log(this.props)
+    //console.log(this.props)
   }
 
   changeTeamID = event => {
+    this.iosSettingsModal.show()
+    // THIS API ENDPOINT CALL works.
     /*fetch(`/pns/api/v1/change_apple_team/?id=${'HOLAHOL'}`, { method: 'POST' })
       .then(res => res.json())
       .then(res => console.log(res))
@@ -92,6 +95,11 @@ class iOSSettings extends React.Component {
             </div>
           )}
         </div>
+        <AnimatedModal
+          ref={ref => {
+            this.iosSettingsModal = ref
+          }}
+        />
       </div>
     )
   }

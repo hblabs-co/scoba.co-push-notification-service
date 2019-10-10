@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect, cloneElement } from 'react'
 import { Tabs, useTabState, Panel } from '@bumaga/tabs'
 import { motion, AnimatePresence } from 'framer-motion'
 
-import '../assets/styles/AnimatedTabs.scss'
+import '../../assets/styles/AnimatedTabs.scss'
 
 const cn = (...args) => args.filter(Boolean).join(' ')
 
